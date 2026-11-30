@@ -29,7 +29,7 @@ Last verified against the shipped build: **v35, 18 November 2026**
 **The natural voice (v29).** None of the following is in `index.html` or in this
 repository. Each is fetched by the reader's own browser, from its publisher's
 distribution point, **only if the reader chooses to download the natural voice**
-— and then cached on that device. JohnsonX Labs does not copy, host or
+— and then cached on that device. Altamar Digital Studio does not copy, host or
 redistribute any of them.
 
 | Component | Version | Licence | How it arrives | Copyright / source |

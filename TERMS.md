@@ -2,7 +2,7 @@
 
 **Effective 18 November 2026 · applies to https://thepastor.github.io/read-fast/**
 
-© 2026 JohnsonX Labs. All rights reserved. Read Fast is proprietary software — see [LICENSE](./LICENSE).
+© 2026 Altamar Digital Studio. All rights reserved. Read Fast is proprietary software — see [LICENSE](./LICENSE).
 
 By using Read Fast you agree to these terms. If you do not agree, do not use it.
 
@@ -24,7 +24,7 @@ It is free to use. There is no account, no sign-up, and no payment.
 - "Back up library" writes a file to your own downloads folder. Nothing is uploaded.
 - **Reading aloud happens on your device too.** The natural voice is a speech model that runs in your browser; it turns your book's text into sound on your own device and sends the text nowhere. The device voice uses only voices built into your phone or computer that run on it. Some browsers also offer "online" voices that send the text they speak to Microsoft or Google — Read Fast deliberately does not use them.
 
-JohnsonX Labs cannot read your library, cannot recover it for you, and has no way to know what you have added.
+Altamar Digital Studio cannot read your library, cannot recover it for you, and has no way to know what you have added.
 
 ## 3. Every time the page touches the network
 
@@ -49,7 +49,7 @@ These are downloads of public files that are the same for everyone. **The text o
 
 **That is the complete list.** There is no analytics, no telemetry, no crash reporting, no advertising, no tracking pixel, and no cookie set by Read Fast. The only third-party script is the voice engine in #5, and it loads only if you download the natural voice.
 
-Destinations 3 and 4 mean Google's servers see that a browser at your IP address loaded a page that uses those fonts. They do not see your books, your reading position, or anything you typed. Destinations 5–7 mean jsDelivr and Hugging Face see that a browser at your IP address downloaded the voice. Google's handling of those requests is governed by [Google's privacy policy](https://policies.google.com/privacy), GitHub's by [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement), jsDelivr's by [its privacy policy](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net) and Hugging Face's by [its privacy policy](https://huggingface.co/privacy) — none is under JohnsonX Labs's control.
+Destinations 3 and 4 mean Google's servers see that a browser at your IP address loaded a page that uses those fonts. They do not see your books, your reading position, or anything you typed. Destinations 5–7 mean jsDelivr and Hugging Face see that a browser at your IP address downloaded the voice. Google's handling of those requests is governed by [Google's privacy policy](https://policies.google.com/privacy), GitHub's by [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement), jsDelivr's by [its privacy policy](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net) and Hugging Face's by [its privacy policy](https://huggingface.co/privacy) — none is under Altamar Digital Studio's control.
 
 **Once installed, Read Fast works with no network at all.** Turn on airplane mode and it still opens and reads — and, once downloaded, the natural voice still reads aloud.
 
@@ -87,7 +87,7 @@ Read Fast bundles PDF.js, core-js and fflate, and loads two open-licensed typefa
 
 Read Fast is provided **as is**, with no warranty of any kind. It is a free reading tool, not a system of record.
 
-To the fullest extent permitted by law, JohnsonX Labs is not liable for any loss or damage arising from your use of Read Fast — including lost reading positions, a lost library, a misparsed document, or any decision you made based on something Read Fast showed you.
+To the fullest extent permitted by law, Altamar Digital Studio is not liable for any loss or damage arising from your use of Read Fast — including lost reading positions, a lost library, a misparsed document, or any decision you made based on something Read Fast showed you.
 
 Some jurisdictions do not permit these exclusions. Where that is so, they apply to the fullest extent allowed and no further, and nothing here limits liability for fraud or for anything else that cannot lawfully be limited.
 
