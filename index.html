@@ -24,6 +24,7 @@
 <meta name="description" content="Read Fast — a private, in-browser speed reader. Add a book, read one word at a time.">
 <meta name="author" content="Altamar Digital Studio">
 <meta name="theme-color" content="#F7FBFB">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Read Fast">
@@ -54,14 +55,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" crossorigin="anonymous">
 <style>
-  :root { color-scheme: light; }
+  :root { color-scheme: light dark; }
   html, body { margin: 0; padding: 0; background: #F7FBFB; color: #0B2F3F; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme=light]), :root:not([data-theme=light]) body { background: #071D26; color: #F4EEE2; } }
+  :root[data-theme=dark], :root[data-theme=dark] body { background: #071D26; color: #F4EEE2; }
   img { max-width: 100%; }
   [hidden]:not([hidden=until-found]) { display: none !important; }
 </style>
 </head>
 <body>
-<script>window.BUILD={v:'v38',date:'30 November 2026'};</script>
+<script>window.BUILD={v:'v39',date:'1 December 2026'};</script>
+<script>/* v39: apply a saved theme before anything paints */(function(){try{var t=localStorage.getItem('readfast:theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 
 
 <style>
@@ -1599,6 +1603,128 @@
   .cover.gen .wv { z-index: 0; }
   .cover.gen .t, .cover.gen .f, .cover .strip { z-index: 1; }
 
+  /* ================= NIGHT TIDE (v39) =================
+     Dark mode: night sky over deep water. Read Fast keeps its amber and its gold letter.
+     Follows the device unless the theme button has been used (data-theme on <html>). */
+  .theme-btn svg { width: 19px; height: 19px; }
+  @media (max-width: 600px) { .reader-top .theme-btn { display: none; } }
+  @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --bg: #071D26; --bg-2: #0A2632; --surface: #0D2E3B; --surface-2: #12384A; --surface-3: #1A4558;
+  --line: rgba(207, 239, 243, 0.10); --line-strong: rgba(207, 239, 243, 0.20);
+  --ink: #F4EEE2; --muted: #A2BAC0; --dim: #7F9AA1;
+  --focal: #EDB24E; --danger: #FF8A78; --glass: rgba(7, 29, 38, 0.82);
+  --shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6); --shadow-lg: 0 30px 70px -24px rgba(0, 0, 0, 0.7);
+  --sea: #5CD3DB; --turq-text: #5CD3DB;
+  --paper: #EFE8DA; --paper-2: #E2D9C7;
+  color-scheme: dark;
+}
+  :root:not([data-theme="light"]) :focus-visible, :root:not([data-theme="light"]) button:focus-visible, :root:not([data-theme="light"]) input:focus-visible, :root:not([data-theme="light"]) a:focus-visible, :root:not([data-theme="light"]) [tabindex]:focus-visible { outline-color: #5CD3DB; }
+  :root:not([data-theme="light"]) .bar, :root:not([data-theme="light"]) .vbar, :root:not([data-theme="light"]) .scrub .track .rail { background: #16404F; }
+  :root:not([data-theme="light"]) .tag, :root:not([data-theme="light"]) .help-table kbd, :root:not([data-theme="light"]) .stage-hint kbd { background: rgba(207, 239, 243, 0.08); }
+  :root:not([data-theme="light"]) .hero {
+  background:
+    radial-gradient(70% 120% at 0% 0%, hsl(var(--tint-h) 60% 40% / 0.40), transparent 62%),
+    linear-gradient(180deg, #0F3443 0%, #0C2C39 calc(100% - var(--band)), #0E4A58 calc(100% - var(--band)), #0A3846 100%);
+  box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.7);
+}
+  :root:not([data-theme="light"]) .hero::after { opacity: 0.35; }
+  :root:not([data-theme="light"]) .hero.empty { background: linear-gradient(180deg, #0F3443 0%, #0C2C39 calc(100% - var(--band)), #0E4A58 calc(100% - var(--band)), #0A3846 100%); }
+  :root:not([data-theme="light"]) .cover { box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.65); }
+  :root:not([data-theme="light"]) .cover.gen { --sky: #1F5466; }
+  :root:not([data-theme="light"]) .cover.gen.p1 { --sky: #5A4320; }
+  :root:not([data-theme="light"]) .cover.gen.p2 { --sky: #3E4A2C; }
+  :root:not([data-theme="light"]) .cover.gen.p3 { --sky: #183A4A; }
+  :root:not([data-theme="light"]) .cover.gen .big { color: rgba(244, 238, 226, 0.12); }
+  :root:not([data-theme="light"]) .card:hover, :root:not([data-theme="light"]) .card:focus-within { background: var(--surface); box-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.8); }
+  :root:not([data-theme="light"]) .card.add { background: rgba(13, 46, 59, 0.5); }
+  :root:not([data-theme="light"]) .card.add:hover { background: var(--surface); }
+  :root:not([data-theme="light"]) .storage-warn { background: rgba(237, 178, 78, 0.10); border-color: rgba(237, 178, 78, 0.30); }
+  :root:not([data-theme="light"]) .storage-warn svg { color: #EDB24E; }
+  :root:not([data-theme="light"]) .confirm, :root:not([data-theme="light"]) #reader .pagepop { background: rgba(2, 12, 16, 0.6); }
+  :root:not([data-theme="light"]) .confirm-box, :root:not([data-theme="light"]) .confirm-actions, :root:not([data-theme="light"]) .update-pop, :root:not([data-theme="light"]) .toast, :root:not([data-theme="light"]) .jump { background: var(--surface-2); }
+  :root:not([data-theme="light"]) .vopt { background: var(--surface); }
+  :root:not([data-theme="light"]) .minipage { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06); }
+  :root:not([data-theme="light"]) .gesture-cue { background: rgba(13, 46, 59, 0.94); }
+  :root:not([data-theme="light"]) .credit { background: #041319; }
+  :root:not([data-theme="light"]) #reader { background: #061B24; }
+  :root:not([data-theme="light"]) .page-chip { background: rgba(13, 46, 59, 0.8); }
+  :root:not([data-theme="light"]) .page-chip:hover { background: var(--surface-2); }
+  :root:not([data-theme="light"]) .stage {
+  background:
+    radial-gradient(60% 45% at 50% 0%, hsl(var(--tint-h) 60% 45% / 0.30), transparent 70%),
+    radial-gradient(40% 30% at 78% 18%, rgba(244, 238, 226, 0.06), transparent 70%),
+    linear-gradient(180deg, #061B24 0%, #0A2733 50%, #0B3A47 50%, #072833 100%);
+}
+  :root:not([data-theme="light"]) .stage::before { opacity: 0.4; }
+  :root:not([data-theme="light"]) .tick.bottom { box-shadow: 0 0 12px rgba(237, 178, 78, 0.7); }
+  :root:not([data-theme="light"]) .word { color: #F7F3EA; }
+  :root:not([data-theme="light"]) .context { color: #A9C6CC; }
+  :root:not([data-theme="light"]) .context mark { color: #F7F3EA; background: rgba(237, 178, 78, 0.22); }
+  :root:not([data-theme="light"]) .player { background: rgba(10, 38, 50, 0.96); box-shadow: 0 -12px 30px -18px rgba(0, 0, 0, 0.7); }
+  :root:not([data-theme="light"]) .speed, :root:not([data-theme="light"]) .presets button { background: rgba(207, 239, 243, 0.06); }
+  :root:not([data-theme="light"]) .presets button:hover, :root:not([data-theme="light"]) .ctl:hover { background: rgba(207, 239, 243, 0.12); }
+  :root:not([data-theme="light"]) .presets button.on { background: var(--accent); color: var(--accent-ink); }
+  :root:not([data-theme="light"]) .play { box-shadow: 0 12px 28px -8px rgba(245, 179, 49, 0.45), 0 0 0 6px rgba(245, 179, 49, 0.14); }
+  }
+  :root[data-theme="dark"] {
+  --bg: #071D26; --bg-2: #0A2632; --surface: #0D2E3B; --surface-2: #12384A; --surface-3: #1A4558;
+  --line: rgba(207, 239, 243, 0.10); --line-strong: rgba(207, 239, 243, 0.20);
+  --ink: #F4EEE2; --muted: #A2BAC0; --dim: #7F9AA1;
+  --focal: #EDB24E; --danger: #FF8A78; --glass: rgba(7, 29, 38, 0.82);
+  --shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6); --shadow-lg: 0 30px 70px -24px rgba(0, 0, 0, 0.7);
+  --sea: #5CD3DB; --turq-text: #5CD3DB;
+  --paper: #EFE8DA; --paper-2: #E2D9C7;
+  color-scheme: dark;
+}
+  :root[data-theme="dark"] :focus-visible, :root[data-theme="dark"] button:focus-visible, :root[data-theme="dark"] input:focus-visible, :root[data-theme="dark"] a:focus-visible, :root[data-theme="dark"] [tabindex]:focus-visible { outline-color: #5CD3DB; }
+  :root[data-theme="dark"] .bar, :root[data-theme="dark"] .vbar, :root[data-theme="dark"] .scrub .track .rail { background: #16404F; }
+  :root[data-theme="dark"] .tag, :root[data-theme="dark"] .help-table kbd, :root[data-theme="dark"] .stage-hint kbd { background: rgba(207, 239, 243, 0.08); }
+  :root[data-theme="dark"] .hero {
+  background:
+    radial-gradient(70% 120% at 0% 0%, hsl(var(--tint-h) 60% 40% / 0.40), transparent 62%),
+    linear-gradient(180deg, #0F3443 0%, #0C2C39 calc(100% - var(--band)), #0E4A58 calc(100% - var(--band)), #0A3846 100%);
+  box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.7);
+}
+  :root[data-theme="dark"] .hero::after { opacity: 0.35; }
+  :root[data-theme="dark"] .hero.empty { background: linear-gradient(180deg, #0F3443 0%, #0C2C39 calc(100% - var(--band)), #0E4A58 calc(100% - var(--band)), #0A3846 100%); }
+  :root[data-theme="dark"] .cover { box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.65); }
+  :root[data-theme="dark"] .cover.gen { --sky: #1F5466; }
+  :root[data-theme="dark"] .cover.gen.p1 { --sky: #5A4320; }
+  :root[data-theme="dark"] .cover.gen.p2 { --sky: #3E4A2C; }
+  :root[data-theme="dark"] .cover.gen.p3 { --sky: #183A4A; }
+  :root[data-theme="dark"] .cover.gen .big { color: rgba(244, 238, 226, 0.12); }
+  :root[data-theme="dark"] .card:hover, :root[data-theme="dark"] .card:focus-within { background: var(--surface); box-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.8); }
+  :root[data-theme="dark"] .card.add { background: rgba(13, 46, 59, 0.5); }
+  :root[data-theme="dark"] .card.add:hover { background: var(--surface); }
+  :root[data-theme="dark"] .storage-warn { background: rgba(237, 178, 78, 0.10); border-color: rgba(237, 178, 78, 0.30); }
+  :root[data-theme="dark"] .storage-warn svg { color: #EDB24E; }
+  :root[data-theme="dark"] .confirm, :root[data-theme="dark"] #reader .pagepop { background: rgba(2, 12, 16, 0.6); }
+  :root[data-theme="dark"] .confirm-box, :root[data-theme="dark"] .confirm-actions, :root[data-theme="dark"] .update-pop, :root[data-theme="dark"] .toast, :root[data-theme="dark"] .jump { background: var(--surface-2); }
+  :root[data-theme="dark"] .vopt { background: var(--surface); }
+  :root[data-theme="dark"] .minipage { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06); }
+  :root[data-theme="dark"] .gesture-cue { background: rgba(13, 46, 59, 0.94); }
+  :root[data-theme="dark"] .credit { background: #041319; }
+  :root[data-theme="dark"] #reader { background: #061B24; }
+  :root[data-theme="dark"] .page-chip { background: rgba(13, 46, 59, 0.8); }
+  :root[data-theme="dark"] .page-chip:hover { background: var(--surface-2); }
+  :root[data-theme="dark"] .stage {
+  background:
+    radial-gradient(60% 45% at 50% 0%, hsl(var(--tint-h) 60% 45% / 0.30), transparent 70%),
+    radial-gradient(40% 30% at 78% 18%, rgba(244, 238, 226, 0.06), transparent 70%),
+    linear-gradient(180deg, #061B24 0%, #0A2733 50%, #0B3A47 50%, #072833 100%);
+}
+  :root[data-theme="dark"] .stage::before { opacity: 0.4; }
+  :root[data-theme="dark"] .tick.bottom { box-shadow: 0 0 12px rgba(237, 178, 78, 0.7); }
+  :root[data-theme="dark"] .word { color: #F7F3EA; }
+  :root[data-theme="dark"] .context { color: #A9C6CC; }
+  :root[data-theme="dark"] .context mark { color: #F7F3EA; background: rgba(237, 178, 78, 0.22); }
+  :root[data-theme="dark"] .player { background: rgba(10, 38, 50, 0.96); box-shadow: 0 -12px 30px -18px rgba(0, 0, 0, 0.7); }
+  :root[data-theme="dark"] .speed, :root[data-theme="dark"] .presets button { background: rgba(207, 239, 243, 0.06); }
+  :root[data-theme="dark"] .presets button:hover, :root[data-theme="dark"] .ctl:hover { background: rgba(207, 239, 243, 0.12); }
+  :root[data-theme="dark"] .presets button.on { background: var(--accent); color: var(--accent-ink); }
+  :root[data-theme="dark"] .play { box-shadow: 0 12px 28px -8px rgba(245, 179, 49, 0.45), 0 0 0 6px rgba(245, 179, 49, 0.14); }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
@@ -1631,6 +1757,9 @@
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.4 2.6c-.6.2-.9.7-.9 1.3v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.05" fill="currentColor"/></symbol>
     <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.5l8.2 14.2a.8.8 0 0 1-.7 1.2H4.5a.8.8 0 0 1-.7-1.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.05" fill="currentColor"/></symbol>
     <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="13.5" width="5" height="7.5" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5" height="7.5" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
   </defs>
 </svg>
 
@@ -1645,6 +1774,7 @@
     <div class="right">
       <button class="btn ghost tiny hidden" id="update-btn" type="button" title="A newer version of Read Fast is ready"><svg><use href="#i-refresh"/></svg><span class="lbl">Update</span></button>
       <button class="btn ghost tiny hidden" id="install-btn" type="button" title="Install Read Fast as an app"><svg><use href="#i-install"/></svg><span class="lbl">Install</span></button>
+      <button class="icon-btn theme-btn" type="button" data-theme-btn aria-label="Theme: follows your device" title="Theme: follows your device"><svg><use href="#i-auto"/></svg></button>
       <button class="btn primary" id="add-btn" type="button"><svg><use href="#i-plus"/></svg> Add book</button>
       <input type="file" id="file-input" class="hidden" accept=".pdf,.epub,.txt,.md,.docx,.zip,application/pdf,application/epub+zip,application/zip,text/plain" multiple>
     </div>
@@ -1803,7 +1933,7 @@
   <div class="reader-top">
     <div class="reader-left">
       <button class="icon-btn" id="back-btn" type="button" aria-label="Back to library" title="Back to library (Esc)"><svg><use href="#i-down"/></svg></button>
-      <button class="icon-btn" id="help-btn" type="button" aria-label="How to read" title="How to read (?)"><svg><use href="#i-help"/></svg></button>
+      <button class="icon-btn theme-btn" type="button" data-theme-btn aria-label="Theme: follows your device" title="Theme: follows your device"><svg><use href="#i-auto"/></svg></button><button class="icon-btn" id="help-btn" type="button" aria-label="How to read" title="How to read (?)"><svg><use href="#i-help"/></svg></button>
     </div>
     <div class="center">
       <div class="eyebrow">Now reading</div>
@@ -1955,6 +2085,7 @@
      release, in plain words, newest first. Trim the tail past a dozen — nobody
      reads further back than that. */
   var WHATS_NEW = [
+    ['v39', 'Dark mode. Read Fast now follows your device: at night the sky turns dark over deep water, with the same amber and gold letter. The new button beside Add book, and in the reader, switches between your device setting, light and dark, and remembers your choice.'],
     ['v38', 'Read Fast keeps its own colours inside the new look: the play button, Add book and the pace you pick are amber again, generated covers have their big first letter back, and every book tints the sky with its own colour while you read it. Nothing else changed.'],
     ['v37', 'A new look. Read Fast is now light and calm, like open water: each word sits on a waterline between sky and sea, with a sun-gold letter to rest your eye on, set in a bookish serif. Book covers, the library and the player along the bottom have all been redrawn. Your books, your place in them and every control work exactly as before.'],
     ['v36', 'A new maker\u2019s name: Altamar Digital Studio. JohnsonX Labs is now Altamar Digital Studio, a registered business in Kamloops, BC, so the name at the foot of the page, the rights page and the contact address (altamardigitalstudio@gmail.com) have changed. Nothing else changed.'],
@@ -6775,6 +6906,39 @@
   initListen();
   noteUpdated();
   renderLibrary();
+})();
+</script>
+
+<script>
+/* v39: the theme button — Auto (follow the device) -> Light -> Dark -> Auto */
+(function () {
+  var root = document.documentElement;
+  var LABEL = { system: 'Theme: follows your device', light: 'Theme: light', dark: 'Theme: dark' };
+  var ICON = { system: '#i-auto', light: '#i-sun', dark: '#i-moon' };
+  function mode() { return root.getAttribute('data-theme') || 'system'; }
+  function isDark() { var m = mode(); return m === 'dark' || (m === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
+  function paint() {
+    var m = mode();
+    document.querySelectorAll('[data-theme-btn]').forEach(function (b) {
+      b.setAttribute('aria-label', LABEL[m]); b.title = LABEL[m] + ' (tap to change)';
+      var u = b.querySelector('use'); if (u) u.setAttribute('href', ICON[m]);
+    });
+    var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (meta) meta.setAttribute('content', isDark() ? '#071D26' : '#F7FBFB');
+  }
+  function set(m) {
+    if (m === 'system') { root.removeAttribute('data-theme'); try { localStorage.removeItem('readfast:theme'); } catch (e) {} }
+    else { root.setAttribute('data-theme', m); try { localStorage.setItem('readfast:theme', m); } catch (e) {} }
+    paint();
+  }
+  document.querySelectorAll('[data-theme-btn]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var m = mode(); set(m === 'system' ? 'light' : m === 'light' ? 'dark' : 'system');
+    });
+  });
+  if (window.matchMedia) { var q = matchMedia('(prefers-color-scheme: dark)'); (q.addEventListener ? q.addEventListener('change', paint) : q.addListener(paint)); }
+  paint();
 })();
 </script>
 
