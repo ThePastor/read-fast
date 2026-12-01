@@ -23,9 +23,9 @@
 <title>Read Fast</title>
 <meta name="description" content="Read Fast — a private, in-browser speed reader. Add a book, read one word at a time.">
 <meta name="author" content="Altamar Digital Studio">
-<meta name="theme-color" content="#0C0E12">
+<meta name="theme-color" content="#F7FBFB">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Read Fast">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Read Fast">
@@ -48,45 +48,45 @@
 <meta name="twitter:description" content="Read Fast — a private, in-browser speed reader. Add a book, read one word at a time.">
 <meta name="twitter:image" content="https://thepastor.github.io/read-fast/social-card.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0E12'/%3E%3Cpath d='M18 5L8 19h7l-1 9 10-14h-7z' fill='%23F5B331'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312A9B8'/%3E%3Cpath d='M18 5L8 19h7l-1 9 10-14h-7z' fill='%2304262E'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" crossorigin="anonymous">
 <style>
-  :root { color-scheme: dark; }
-  html, body { margin: 0; padding: 0; background: #0C0E12; color: #F3F4F6; }
+  :root { color-scheme: light; }
+  html, body { margin: 0; padding: 0; background: #F7FBFB; color: #0B2F3F; }
   img { max-width: 100%; }
   [hidden]:not([hidden=until-found]) { display: none !important; }
 </style>
 </head>
 <body>
-<script>window.BUILD={v:'v36',date:'30 November 2026'};</script>
+<script>window.BUILD={v:'v37',date:'30 November 2026'};</script>
 
 
 <style>
   :root {
-    --bg: #0C0E12;
-    --bg-2: #12151A;
-    --surface: #181C22;
-    --surface-2: #222831;
-    --surface-3: #2C333D;
-    --line: rgba(255, 255, 255, 0.08);
-    --line-strong: rgba(255, 255, 255, 0.16);
-    --ink: #F3F4F6;
-    --muted: #9BA3AE;
-    --dim: #6B737E;
-    --accent: #F5B331;
-    --accent-hover: #FFC451;
-    --accent-ink: #1A1204;
-    --focal: #F0654A;   /* the v1 red, kept for the focal letter */
-    --danger: #FF6B5B;
-    --glass: rgba(12, 14, 18, 0.72);
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+    --bg: #F7FBFB;
+    --bg-2: #EEF6F6;
+    --surface: #FFFFFF;
+    --surface-2: #EEF5F5;
+    --surface-3: #E2EEEE;
+    --line: rgba(11, 47, 63, 0.10);
+    --line-strong: rgba(11, 47, 63, 0.20);
+    --ink: #0B2F3F;
+    --muted: #4F6870;
+    --dim: #6E858C;
+    --accent: #12A9B8;
+    --accent-hover: #22B9C7;
+    --accent-ink: #04262E;
+    --focal: #D08A17;   /* v37: the sun-gold focal letter (was the v1 red) */
+    --danger: #C8402E;
+    --glass: rgba(255, 255, 255, 0.84);
+    --shadow: 0 12px 30px -12px rgba(11, 47, 63, 0.22);
+    --shadow-lg: 0 28px 60px -20px rgba(11, 47, 63, 0.32);
     --radius: 14px;
     --font-display: "Outfit", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
-    --font-ui: "Manrope", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-ui: "Inter", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
     --tint-h: 214; --tint-s: 40%;
 
     /* ---------- Safe areas ----------
@@ -107,7 +107,9 @@
     --sal: env(safe-area-inset-left, 0px);
     --sar: env(safe-area-inset-right, 0px);
 
-    color-scheme: dark;
+    --sea: #0A4D63;
+    --turq-text: #0B7A86;
+    color-scheme: light;
   }
 
   * { box-sizing: border-box; }
@@ -1430,6 +1432,141 @@
     .minipage { display: none; }
   }
 
+
+  /* ================= OPEN WATER (v37) =================
+     Read Fast's Altamar look: sky above, sea below, the word on the waterline.
+     Everything here is paint and layout — no behaviour lives in this block. */
+  .eyebrow { color: var(--turq-text); }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 1px rgba(11, 47, 63, 0.35); }
+  .btn.soft { background: var(--surface-2); }
+  .bar { background: #E1EEEE; }
+  .bar i { background: var(--sea); }
+  .tag { background: rgba(11, 47, 63, 0.06); color: var(--muted); }
+  .brand .mark { background: var(--accent); color: var(--accent-ink); }
+
+  /* hero: sky card with a band of sea along the bottom */
+  .hero {
+    --band: 54px;
+    padding-bottom: calc(var(--band) + 30px);
+    background: linear-gradient(180deg, #F2FAFB 0%, #E6F6F7 calc(100% - var(--band)), #BFE9EC calc(100% - var(--band)), #A3DFE5 100%);
+    box-shadow: 0 18px 40px -26px rgba(11, 47, 63, 0.35);
+  }
+  .hero::after {
+    inset: auto -10% auto -10%; top: calc(100% - var(--band) - 7px); height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 7 q14 -7 28 0 t28 0' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x;
+    opacity: 0.9;
+  }
+  .hero h2 { color: var(--ink); }
+  .hero.empty { padding-bottom: calc(var(--band) + 40px); background: linear-gradient(180deg, #FFFFFF 0%, #EEF8F9 calc(100% - var(--band)), #BFE9EC calc(100% - var(--band)), #A3DFE5 100%); }
+  .hero.empty h2 { font-family: var(--font-display); }
+
+  /* covers: sky on top, a wave, then the book's colour */
+  .cover { box-shadow: 0 12px 24px -12px rgba(11, 47, 63, 0.45); background: var(--surface-2); }
+  .cover.gen { --sky: #CFEFF3; --sea-c: #12A9B8; --sea-l: #5CD3DB; background: linear-gradient(180deg, var(--sky) 0 38%, var(--sea-c) 38%); }
+  .cover.gen.p1 { --sky: #F6DDB0; --sea-c: #D99A35; --sea-l: #ECC37C; }
+  .cover.gen.p2 { --sky: #DDE5C8; --sea-c: #7E8C5C; --sea-l: #A9B884; }
+  .cover.gen.p3 { --sky: #A9CED8; --sea-c: #0A4D63; --sea-l: #3D7D92; }
+  .cover.gen .big { display: none; }
+  .cover.gen .wv { position: absolute; left: 0; right: 0; top: 31%; width: 100%; height: 16%; pointer-events: none; }
+  .cover.gen .wv path:first-child { fill: var(--sea-c); }
+  .cover.gen .wv path:last-child { fill: none; stroke: var(--sea-l); stroke-width: 2.4; }
+  .cover.gen .t, .cover.gen .f { position: relative; }
+  .cover .strip { background: rgba(4, 38, 46, 0.28); }
+  .cover .strip i { background: #FFFFFF; }
+
+  .card:hover, .card:focus-within { background: #FFFFFF; box-shadow: 0 14px 30px -22px rgba(11, 47, 63, 0.45); }
+  .card .play-fab { box-shadow: 0 10px 20px -8px rgba(18, 169, 184, 0.65); }
+  .card .del { background: rgba(11, 47, 63, 0.7); }
+  .card.add { background: rgba(255, 255, 255, 0.6); }
+  .card.add:hover { background: #FFFFFF; }
+  .card .remove-btn { background: rgba(200, 64, 46, 0.08); border-color: rgba(200, 64, 46, 0.3); }
+  .tile, .chart { box-shadow: 0 10px 24px -22px rgba(11, 47, 63, 0.5); }
+  .storage-warn { background: rgba(225, 162, 60, 0.12); border-color: rgba(201, 129, 18, 0.35); }
+  .storage-warn svg { color: #B37310; }
+  .storage-warn.urgent { background: rgba(200, 64, 46, 0.07); border-color: rgba(200, 64, 46, 0.3); }
+
+  /* dialogs and panels */
+  .confirm, #reader .pagepop { background: rgba(11, 47, 63, 0.38); }
+  .confirm-box, .confirm-actions, .update-pop, .toast, .jump { background: #FFFFFF; }
+  .update-pop .up-label, .wn-list li.now b { color: var(--turq-text); }
+  .voice-chip { background: rgba(18, 169, 184, 0.10); border-color: rgba(18, 169, 184, 0.40); }
+  .voice-chip svg { color: var(--turq-text); }
+  .voice-chip:hover { background: rgba(18, 169, 184, 0.18); }
+  .engine:hover { border-color: rgba(11, 47, 63, 0.35); }
+  .engine[aria-checked="true"], .vopt[aria-checked="true"] { background: rgba(18, 169, 184, 0.08); }
+  .tag-best { background: rgba(18, 169, 184, 0.14); color: var(--turq-text); }
+  .vbar { background: #E1EEEE; }
+  .vopt { background: #FFFFFF; }
+  .help-table kbd, .stage-hint kbd { background: rgba(11, 47, 63, 0.06); }
+  .chapters button.cur { background: rgba(18, 169, 184, 0.14); }
+  .chapters button.reading .dot { box-shadow: 0 0 0 3px rgba(208, 138, 23, 0.25); }
+  .minipage { box-shadow: 0 14px 30px -10px rgba(11, 47, 63, 0.4), 0 0 0 1px rgba(11, 47, 63, 0.08); }
+  .minipage:hover, .minipage:focus-visible { box-shadow: 0 20px 40px -12px rgba(11, 47, 63, 0.45), 0 0 0 1px rgba(11, 47, 63, 0.12); }
+  .sheet { box-shadow: 0 40px 100px -30px rgba(11, 47, 63, 0.55), 0 0 0 1px rgba(11, 47, 63, 0.08); }
+  .gesture-cue { background: rgba(255, 255, 255, 0.94); box-shadow: var(--shadow); }
+
+  /* the shared Altamar footer: a navy band, like the studio site */
+  .credit {
+    position: relative; overflow: hidden;
+    margin-top: 10px; padding: 26px 22px 22px;
+    border-top: 0; border-radius: 20px;
+    background: #0B2F3F; color: #A7BCC1;
+  }
+  .credit::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #12A9B8, #5CD3DB 45%, #E1A23C 55%, #7E8C5C); }
+  .credit-legal { color: #8AA2A8; opacity: 1; }
+  .credit-legal a:hover { color: #F4EEE2; }
+  .jx-logo { color: #F4EEE2; opacity: 0.92; }
+
+  /* ---------- reader: sky above, sea below ---------- */
+  #reader { background: #F4FBFC; }
+  #reader::before { display: none; }
+  .reader-top .reader-chapter { color: var(--muted); }
+  .page-chip { background: rgba(255, 255, 255, 0.85); }
+  .page-chip:hover { background: #FFFFFF; }
+  .page-chip svg { color: var(--turq-text); }
+  .stage {
+    background: linear-gradient(180deg, #F4FBFC 0%, #EAF7F8 50%, #CFEEF1 50%, #B4E4E9 100%);
+    overflow: hidden;
+  }
+  .stage::before {
+    content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 9px); height: 18px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18'%3E%3Cpath d='M0 9 q20 -8 40 0 t40 0' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E") repeat-x;
+    pointer-events: none;
+  }
+  .reticle::before, .reticle::after, .tick.top { display: none; }
+  .tick.bottom { bottom: auto; top: 50%; height: 18px; transform: translate(-1px, -2px); box-shadow: 0 0 10px rgba(225, 162, 60, 0.55); }
+  .word { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 500; color: var(--ink); transform: translateY(-0.6em); }
+  .word.done { font-family: var(--font-ui); transform: none; }
+  .context { color: #1E5566; bottom: 12%; }
+  .context mark { color: var(--ink); background: rgba(255, 255, 255, 0.7); border-radius: 4px; padding: 0 3px; }
+
+  /* the player, docked edge to edge along the bottom */
+  .player {
+    margin: 0;
+    border-radius: 22px 22px 0 0;
+    border: 0; border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 -12px 30px -18px rgba(11, 47, 63, 0.3);
+    padding: 14px max(calc(24px + var(--sar)), calc((100% - 1080px) / 2)) calc(16px + var(--sab)) max(calc(24px + var(--sal)), calc((100% - 1080px) / 2));
+  }
+  .scrub .track .rail { background: #E1EEEE; }
+  .scrub .track .rail i, .scrub .track .knob { background: var(--sea); }
+  .scrub .track:hover .rail i { background: var(--accent); }
+  .play { box-shadow: 0 12px 24px -8px rgba(18, 169, 184, 0.6); }
+  .ctl:hover { background: rgba(11, 47, 63, 0.06); }
+  .speed { background: #F1F7F7; }
+  .presets button { background: #F1F7F7; }
+  .presets button:hover { background: #E2EEEE; }
+  .presets button.on { background: var(--accent); color: var(--accent-ink); }
+  @media (max-width: 600px) {
+    .player { padding: 12px calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal)); }
+    .credit { padding: 22px 16px 18px; }
+  }
+  @media (max-height: 500px) {
+    .player { padding-top: 10px; padding-bottom: calc(10px + var(--sab)); }
+    .word { transform: translateY(-0.55em); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
@@ -1786,6 +1923,7 @@
      release, in plain words, newest first. Trim the tail past a dozen — nobody
      reads further back than that. */
   var WHATS_NEW = [
+    ['v37', 'A new look. Read Fast is now light and calm, like open water: each word sits on a waterline between sky and sea, with a sun-gold letter to rest your eye on, set in a bookish serif. Book covers, the library and the player along the bottom have all been redrawn. Your books, your place in them and every control work exactly as before.'],
     ['v36', 'A new maker\u2019s name: Altamar Digital Studio. JohnsonX Labs is now Altamar Digital Studio, a registered business in Kamloops, BC, so the name at the foot of the page, the rights page and the contact address (altamardigitalstudio@gmail.com) have changed. Nothing else changed.'],
     ['v35', 'A natural voice that works on iPhone and iPad. Phones and tablets now get a voice made for them \u2014 Supertonic \u2014 that starts in seconds and makes speech several times faster than it speaks, even on one processor core, so it reads without stopping. The old phone voice could not keep up on iPhone, which is why it sat on \u201cStarting\u201d; it is removed to free its space, and the new one is a one-time download. Ten voices to choose from, and it works offline. Computers keep the voice they have.'],
     ['v34', 'A correction to v33: iPhone and iPad do not let websites use the Premium voices you download in Settings, or Siri\u2019s voices \u2014 Apple keeps those for the system \u2014 so Read Fast no longer suggests it. Starting the natural voice now has a time limit at every step, including checking the files already on this device, and when it takes long the voice panel lists the steps so far, so if it stops, a screenshot shows exactly where.'],
@@ -3315,6 +3453,11 @@
     } else {
       c.classList.add('gen');
       c.style.setProperty('--h', hashHue(b.title));
+      c.classList.add('p' + (hashHue(b.title || '') % 4));   // v37: one of four Altamar palettes
+      var wv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); wv.setAttribute('class', 'wv');
+      wv.setAttribute('viewBox', '0 0 100 30'); wv.setAttribute('preserveAspectRatio', 'none'); wv.setAttribute('aria-hidden', 'true');
+      wv.innerHTML = '<path d="M0 14 q12.5 -9 25 0 t25 0 t25 0 t25 0 V30 H0Z"/><path d="M0 24 q12.5 -6 25 0 t25 0 t25 0 t25 0"/>';
+      c.appendChild(wv);
       var big = document.createElement('span'); big.className = 'big'; big.textContent = (b.title || '?').charAt(0).toUpperCase();
       var t = document.createElement('span'); t.className = 't'; t.textContent = b.title;
       var f = document.createElement('span'); f.className = 'f'; f.textContent = b.format;
