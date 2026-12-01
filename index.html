@@ -64,7 +64,7 @@
 </style>
 </head>
 <body>
-<script>window.BUILD={v:'v41',date:'1 December 2026'};</script>
+<script>window.BUILD={v:'v42',date:'1 December 2026'};</script>
 <script>/* v39: apply a saved theme before anything paints */(function(){try{var t=localStorage.getItem('readfast:theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 
 
@@ -1942,6 +1942,11 @@
   @media (max-height: 500px) { .word { transform: translateY(-0.9em); } }
   /* focus mode: the dark theme's reader colour was winning over the sea */
   #reader.focus.focus.focus { background: linear-gradient(180deg, var(--rf-sky) 50%, var(--rf-sea) 50%); }
+
+  /* ================= SIDEWAYS (v42) ================= */
+  @media (max-height: 500px) {
+    .word { font-size: calc(clamp(2rem, 6vw, 3.4rem) * var(--wsize, 1) * var(--scale, 1)); transform: translateY(-0.85em); }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
@@ -2327,6 +2332,7 @@
      release, in plain words, newest first. Trim the tail past a dozen — nobody
      reads further back than that. */
   var WHATS_NEW = [
+    ['v42', 'With your phone held sideways, the word is back to a size that fits between the top bar and the wave.'],
     ['v41', 'The word now sits higher above the wave, with clear water between them, so nothing crowds it while you read. In dark mode, the sea also runs all the way down the screen while the controls are hidden.'],
     ['v40', 'Made for your phone. Press play and the controls fade away, leaving just the word; tap to pause. A new Display button sets the word size, the typeface, one to three words at a time and how long to pause at punctuation. Drag the progress bar to move through the book, with chapters marked on it; the arrow buttons now go back or forward a whole sentence. Add bookmarks, set a sleep timer, and on a phone the library has a round Add button, a shelf three books across and a choice of order.'],
     ['v39', 'Dark mode. Read Fast now follows your device: at night the sky turns dark over deep water, with the same amber and gold letter. The new button beside Add book, and in the reader, switches between your device setting, light and dark, and remembers your choice.'],
