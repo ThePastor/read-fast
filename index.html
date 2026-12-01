@@ -64,7 +64,7 @@
 </style>
 </head>
 <body>
-<script>window.BUILD={v:'v39',date:'1 December 2026'};</script>
+<script>window.BUILD={v:'v40',date:'1 December 2026'};</script>
 <script>/* v39: apply a saved theme before anything paints */(function(){try{var t=localStorage.getItem('readfast:theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 
 
@@ -1725,6 +1725,214 @@
   :root[data-theme="dark"] .presets button.on { background: var(--accent); color: var(--accent-ink); }
   :root[data-theme="dark"] .play { box-shadow: 0 12px 28px -8px rgba(245, 179, 49, 0.45), 0 0 0 6px rgba(245, 179, 49, 0.14); }
 
+
+  /* ================= MADE FOR THE PHONE (v40) ================= */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :root { --rf-sky: #F4FBFC; --rf-sea: #B4E4E9; --sheet: #FFFFFF; --chip: #F1F7F7; }
+  /* the word: chosen size and typeface */
+  .word { font-size: calc(clamp(2.8rem, 8.5vw, 5.6rem) * var(--wsize, 1) * var(--scale, 1)); }
+  #reader.face-sans .word { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; }
+  #reader.face-wide .word { font-family: var(--font-ui); font-weight: 600; letter-spacing: 0.04em; }
+  #reader.nofocal .word .m { color: inherit; }
+  #reader.nofocal .tick { opacity: 0.35; }
+  #reader.noctx .context { display: none; }
+  .readout { border-radius: 999px; padding: 2px 4px; }
+  .readout:hover { background: rgba(11, 47, 63, 0.05); }
+
+  /* focus mode: the word and a thin line; the controls step aside */
+  #reader .reader-top, #reader .player, #reader .minipage, #reader .stage-hint { transition: opacity 320ms ease, transform 320ms ease; }
+  #reader.focus { background: linear-gradient(180deg, var(--rf-sky) 50%, var(--rf-sea) 50%); }
+  #reader.focus .reader-top { opacity: 0; transform: translateY(-10px); }
+  #reader.focus .player { opacity: 0; transform: translateY(14px); }
+  #reader.focus .minipage, #reader.focus .stage-hint { opacity: 0; pointer-events: none; }
+  #reader > .focus-bar {
+    position: absolute; z-index: 3; pointer-events: none;
+    left: calc(28px + var(--sal)); right: calc(28px + var(--sar)); bottom: calc(22px + var(--sab));
+    height: 3px; border-radius: 3px; background: rgba(11, 47, 63, 0.14);
+    opacity: 0; transition: opacity 320ms ease;
+  }
+  #reader > .focus-bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--accent); transition: width 250ms linear; }
+  #reader.focus > .focus-bar { opacity: 1; }
+
+  /* the progress bar: taller to grab, a bubble while dragging, chapter and bookmark marks */
+  .scrub .track { height: 26px; touch-action: none; }
+  .scrub .track .knob { z-index: 2; }
+  .scrub .track.drag .knob, .scrub .track:focus-within .knob { transform: translate(-50%, -50%) scale(1.25); }
+  .scrub .track.drag .rail i { background: var(--accent); }
+  .tmarks { position: absolute; left: 0; right: 0; top: 50%; height: 0; pointer-events: none; }
+  .tmarks i { position: absolute; top: -4px; width: 2px; height: 8px; margin-left: -1px; border-radius: 1px; background: rgba(11, 47, 63, 0.28); }
+  .tmarks b { position: absolute; top: -9px; width: 7px; height: 9px; margin-left: -3.5px; background: var(--turq-text); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+  .tbubble {
+    position: absolute; bottom: calc(100% + 6px); transform: translateX(-50%);
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap; max-width: 70vw; overflow: hidden; text-overflow: ellipsis;
+    background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity 120ms;
+  }
+  .tbubble.on { opacity: 1; }
+
+  /* tools under the transport */
+  .tools { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .tool {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 34px; padding: 0 14px; border-radius: 999px;
+    background: var(--chip); border: 1px solid var(--line);
+    font-size: 13px; font-weight: 600; color: var(--ink);
+    transition: background 120ms;
+  }
+  .tool svg { width: 16px; height: 16px; color: var(--turq-text); }
+  @media (pointer: coarse) { .tool { height: 42px; } }
+  .tool:hover { background: var(--surface-3); }
+  .tool.on { background: rgba(18, 169, 184, 0.14); border-color: rgba(18, 169, 184, 0.45); font-variant-numeric: tabular-nums; }
+
+  /* the bottom sheet */
+  #reader > .bsheet { position: absolute; inset: 0; z-index: 30; background: rgba(11, 47, 63, 0.32); display: flex; align-items: flex-end; justify-content: center; }
+  #reader > .bsheet.hidden { display: none; }
+  .bs-box {
+    width: min(560px, 100%); max-height: 86%; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--sheet); border-radius: 22px 22px 0 0;
+    padding: 8px calc(20px + var(--sar)) calc(22px + var(--sab)) calc(20px + var(--sal));
+    box-shadow: 0 -18px 50px -20px rgba(11, 47, 63, 0.45);
+    display: grid; gap: 16px;
+    animation: bs-up 220ms cubic-bezier(.2, .8, .3, 1);
+  }
+  @keyframes bs-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .bs-box::before { content: ""; width: 38px; height: 4px; border-radius: 4px; background: var(--line-strong); justify-self: center; margin-top: 2px; }
+  .bs-head { display: flex; align-items: center; justify-content: space-between; margin-top: -6px; }
+  .bs-head h4 { margin: 0; font-family: var(--font-display); font-size: 1.2rem; }
+  .bs-body { display: grid; gap: 16px; }
+  .bs-lbl { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); font-weight: 700; margin-bottom: 7px; }
+  .bs-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+  .bs-seg button { height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); font-size: 14px; font-weight: 600; color: var(--ink); }
+  .bs-seg button[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .bs-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; font-size: 15px; color: var(--ink); text-align: left; }
+  .bs-switch i { flex: none; width: 44px; height: 26px; border-radius: 13px; background: var(--surface-3); position: relative; transition: background 140ms; }
+  .bs-switch i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform 140ms; }
+  .bs-switch[aria-checked="true"] i { background: var(--turq-text); }
+  .bs-switch[aria-checked="true"] i::after { transform: translateX(18px); }
+  .bs-big { text-align: center; font-family: var(--font-display); line-height: 1; }
+  .bs-big b, .bs-big:not(:has(b)) { font-size: 2.6rem; font-weight: 700; }
+  .bs-big small { display: block; margin-top: 6px; font-size: 12px; color: var(--dim); font-family: var(--font-ui); letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+  #bs-range { width: 100%; accent-color: var(--accent); height: 32px; }
+  .bs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bs-chips button { height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); font-size: 14px; font-weight: 700; color: var(--ink); }
+  .bs-chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .bs-chips button:disabled { opacity: .4; }
+  .bs-note { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .bs-status { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bs-wide { width: 100%; justify-content: center; }
+  .bs-marks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .bs-marks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 14px; padding: 4px 4px 4px 12px; }
+  .bs-go { text-align: left; display: grid; gap: 3px; padding: 6px 0; min-width: 0; color: var(--ink); }
+  .bs-go b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bs-go span { font-family: Fraunces, Georgia, serif; font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bs-start { justify-self: start; font-size: 14px; color: var(--muted); }
+
+  /* the library */
+  #search-toggle { display: none; }
+  .sort select {
+    height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2);
+    padding: 0 30px 0 12px; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+    -webkit-appearance: none; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234F6870' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 11px center;
+  }
+  .section-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .hero-ch { color: var(--muted); font-size: 14px; margin: -6px 0 10px; }
+  .add-fab { display: none; }
+  .storage-warn { align-items: center; }
+  .storage-warn > span { flex: 1; }
+
+  @media (max-width: 600px) {
+    /* header: one line, search from a button, Add as a round button in thumb reach */
+    .brand { font-size: 17px; white-space: nowrap; }
+    .topbar #add-btn { display: none; }
+    #search-toggle { display: inline-flex; }
+    .topbar.searching { grid-template-columns: 1fr auto; row-gap: 10px; }
+    .topbar.searching .search { display: flex; grid-column: 1 / -1; grid-row: 2; }
+    .add-fab {
+      display: grid; place-items: center;
+      position: fixed; z-index: 30;
+      right: calc(18px + var(--sar)); bottom: calc(20px + var(--sab));
+      width: 58px; height: 58px; border-radius: 19px;
+      background: var(--accent); color: var(--accent-ink);
+      box-shadow: 0 14px 28px -10px hsl(40 90% 45% / 0.75);
+    }
+    .add-fab svg { width: 24px; height: 24px; }
+    .add-fab:active { transform: scale(0.96); }
+    .toasts { bottom: calc(92px + var(--sab)); right: calc(16px + var(--sar)); left: calc(16px + var(--sal)); width: auto; }
+    /* Continue card: cover beside the words, compact */
+    .hero:not(.empty) { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 16px calc(var(--band) + 14px); align-items: start; --band: 30px; }
+    .hero:not(.empty) .cover { width: 92px; }
+    .hero:not(.empty) h2 { font-size: 1.35rem; margin: 2px 0 6px; }
+    .hero:not(.empty) .hero-ch { font-size: 12.5px; margin: -2px 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hero:not(.empty) .meta { display: none; }
+    .hero:not(.empty) .progress { margin: 8px 0 12px; }
+    .hero:not(.empty) .progress-label { font-size: 12px; flex-wrap: wrap; gap: 2px 10px; }
+    .hero:not(.empty) .actions .btn { height: 42px; padding: 0 16px; font-size: 14px; }
+    .hero:not(.empty) #hero-restart { display: none; }
+    /* the reading numbers as a strip you can swipe */
+    .tiles { display: flex; overflow-x: auto; gap: 8px; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; scroll-snap-type: x proximity; }
+    .tiles::-webkit-scrollbar { display: none; }
+    .tile { flex: none; min-width: 112px; padding: 10px 12px; scroll-snap-align: start; }
+    .tile-value { font-size: 1.2rem; }
+    /* the shelf: three across, covers and titles */
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
+    .card { padding: 0; gap: 6px; background: transparent !important; box-shadow: none !important; }
+    .card .title { font-size: 12.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card .sub { font-size: 11px; }
+    .card .play-fab, .card .del { display: none; }
+    .grid:not(.managing) .card.add { display: none; }
+    .section-head { flex-wrap: wrap; gap: 8px; }
+    .storage-warn { padding: 10px 12px; font-size: 12.5px; }
+
+    /* the reader: a bigger word, the sentence when paused, one thumb's worth of controls */
+    .word { font-size: calc(clamp(3rem, 13vw, 4.6rem) * var(--wsize, 1) * var(--scale, 1)); }
+    .context { display: block; bottom: 9%; font-family: Fraunces, Georgia, serif; font-size: 15px; line-height: 1.5; max-width: calc(100% - 40px); }
+    #reader.noctx .context { display: none; }
+    .minipage { display: none; }
+    .player { gap: 10px; padding-top: 8px; }
+    .scrub { gap: 10px; font-size: 11.5px; }
+    .player-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .player-row .speed, .player-row .transport { display: contents; }
+    #wpm-down, #wpm-up, #restart-btn, .status { display: none; }
+    #skip-back { order: 1; } .readout { order: 2; } #play-btn { order: 3; } #listen-btn { order: 4; } #skip-fwd { order: 5; }
+    .readout { min-width: 76px; padding: 6px 12px; border: 1px solid var(--line); background: var(--chip); }
+    .readout b { font-size: 1.15rem; }
+    .readout small { font-size: 9px; }
+    .ctl { width: 46px; height: 46px; }
+    .play { width: 62px; height: 62px; margin: 0; }
+    .pace { display: none; }
+    #reader.listening .pace { display: flex; justify-content: center; }
+    #reader.listening .presets, #reader.listening #pace-label { display: none; }
+    .tools { gap: 8px; flex-wrap: nowrap; }
+    .tool { flex: 1 1 0; justify-content: center; padding: 0 8px; min-width: 0; font-size: 12.5px; }
+    .tool span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+  @media (max-height: 500px) {
+    .pace { display: none; }
+    #reader.listening .pace { display: flex; }
+    #reader.listening .presets { display: none; }
+    .player { position: relative; }
+    .tools { position: absolute; right: max(calc(16px + var(--sar)), calc((100% - 1080px) / 2)); bottom: calc(12px + var(--sab)); gap: 8px; }
+    .tool { width: 40px; height: 40px; padding: 0; justify-content: center; }
+    .tool span { display: none; }
+    .context { display: none !important; }
+    #reader > .focus-bar { bottom: calc(10px + var(--sab)); }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --rf-sky: #061B24; --rf-sea: #072833; --sheet: #0D2E3B; --chip: rgba(207, 239, 243, 0.07); }
+    :root:not([data-theme="light"]) .tmarks i { background: rgba(207, 239, 243, 0.3); }
+    :root:not([data-theme="light"]) #reader > .focus-bar { background: rgba(207, 239, 243, 0.16); }
+    :root:not([data-theme="light"]) #reader > .bsheet { background: rgba(2, 12, 16, 0.6); }
+    :root:not([data-theme="light"]) .readout:hover { background: rgba(207, 239, 243, 0.08); }
+  }
+  :root[data-theme="dark"] { --rf-sky: #061B24; --rf-sea: #072833; --sheet: #0D2E3B; --chip: rgba(207, 239, 243, 0.07); }
+  :root[data-theme="dark"] .tmarks i { background: rgba(207, 239, 243, 0.3); }
+  :root[data-theme="dark"] #reader > .focus-bar { background: rgba(207, 239, 243, 0.16); }
+  :root[data-theme="dark"] #reader > .bsheet { background: rgba(2, 12, 16, 0.6); }
+  :root[data-theme="dark"] .readout:hover { background: rgba(207, 239, 243, 0.08); }
+  @media (prefers-reduced-motion: reduce) { .bs-box { animation: none; } }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
@@ -1759,6 +1967,10 @@
     <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="13.5" width="5" height="7.5" rx="2" fill="currentColor"/><rect x="16" y="13.5" width="5" height="7.5" rx="2" fill="currentColor"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-aa" viewBox="0 0 24 24"><path d="M3 18l5-12 5 12M4.8 14h6.4M14 18l3.5-8 3.5 8M15 15.6h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mark-on" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.6 2M9.5 2.8h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
   </defs>
 </svg>
@@ -1774,6 +1986,7 @@
     <div class="right">
       <button class="btn ghost tiny hidden" id="update-btn" type="button" title="A newer version of Read Fast is ready"><svg><use href="#i-refresh"/></svg><span class="lbl">Update</span></button>
       <button class="btn ghost tiny hidden" id="install-btn" type="button" title="Install Read Fast as an app"><svg><use href="#i-install"/></svg><span class="lbl">Install</span></button>
+      <button class="icon-btn" id="search-toggle" type="button" aria-label="Search your library" aria-expanded="false" title="Search"><svg><use href="#i-search"/></svg></button>
       <button class="icon-btn theme-btn" type="button" data-theme-btn aria-label="Theme: follows your device" title="Theme: follows your device"><svg><use href="#i-auto"/></svg></button>
       <button class="btn primary" id="add-btn" type="button"><svg><use href="#i-plus"/></svg> Add book</button>
       <input type="file" id="file-input" class="hidden" accept=".pdf,.epub,.txt,.md,.docx,.zip,application/pdf,application/epub+zip,application/zip,text/plain" multiple>
@@ -1807,6 +2020,9 @@
         <h3>Your library</h3>
         <div class="section-tools">
           <span class="count" id="shelf-count"></span>
+          <label class="sort hidden" id="sort-wrap"><span class="sr-only">Sort books by</span><select id="sort" aria-label="Sort books by">
+            <option value="recent">Recent</option><option value="title">Title</option><option value="progress">Progress</option><option value="added">Newest</option>
+          </select></label>
           <button class="btn soft manage-btn" id="manage-btn" type="button" aria-pressed="false"><svg><use href="#i-trash"/></svg><span>Manage</span></button>
         </div>
       </div>
@@ -1821,8 +2037,8 @@
     </p>
     <p class="storage-warn hidden" id="storage-warn">
       <svg aria-hidden="true"><use href="#i-warn"/></svg>
-      <span>This browser hasn’t granted Read Fast protected storage, so it may clear your library if you don’t
-      open the app for about a week. Opening it now and then keeps it safe — a backup keeps it safe regardless.</span>
+      <span>This browser may clear your library if Read Fast goes unused for about a week. A backup keeps it safe.</span>
+      <button class="btn soft tiny" id="warn-backup" type="button">Back up</button>
     </p>
     <div class="datarow">
       <p class="footnote" id="footnote"></p>
@@ -1846,6 +2062,7 @@
       </small>
     </footer>
   </main>
+  <button class="add-fab" id="add-fab" type="button" aria-label="Add a book" title="Add a book"><svg><use href="#i-plus"/></svg></button>
   <div class="toasts" id="toasts"></div>
 </div>
 
@@ -1868,6 +2085,10 @@
       <tbody>
         <tr><td>Play or pause</td><td><kbd>Space</kbd> <kbd>K</kbd></td><td>Tap the page</td></tr>
         <tr><td>Skip 10 words</td><td><kbd>←</kbd> <kbd>→</kbd></td><td>Swipe sideways</td></tr>
+        <tr><td>Back or forward a sentence</td><td><kbd>Shift</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>The arrow buttons</td></tr>
+        <tr><td>Bookmark this spot</td><td><kbd>B</kbd></td><td>Bookmarks</td></tr>
+        <tr><td>Display: size, font, words at a time</td><td><kbd>A</kbd></td><td>Display</td></tr>
+        <tr><td>Sleep timer</td><td><kbd>T</kbd></td><td>Timer</td></tr>
         <tr><td>Speed, 25 wpm a step</td><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Swipe up or down</td></tr>
         <tr><td>Open the page view</td><td><kbd>P</kbd></td><td>Press and hold</td></tr>
         <tr><td>Listen — read it aloud</td><td><kbd>V</kbd></td><td>The headphones button</td></tr>
@@ -2001,22 +2222,22 @@
     <div class="scrub num">
       <span id="scrub-left">0%</span>
       <div class="track" id="track" role="progressbar" aria-label="Book progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="rail"><i id="track-fill"></i></div><span class="knob" id="track-knob"></span>
+        <div class="rail"><i id="track-fill"></i></div><div class="tmarks" id="track-marks" aria-hidden="true"></div><span class="knob" id="track-knob"></span><span class="tbubble num" id="track-bubble" aria-hidden="true"></span>
       </div>
       <span id="eta"></span>
     </div>
     <div class="player-row">
       <div class="speed">
         <button class="ctl" id="wpm-down" type="button" aria-label="Slower" title="Slower (↓)"><svg><use href="#i-minus"/></svg></button>
-        <div class="readout num"><b id="wpm-val">300</b><small id="wpm-label">wpm</small></div>
+        <button class="readout num" id="pace-open" type="button" aria-label="Choose a pace" title="Choose a pace"><b id="wpm-val">300</b><small id="wpm-label">wpm</small></button>
         <button class="ctl" id="wpm-up" type="button" aria-label="Faster" title="Faster (↑)"><svg><use href="#i-plus"/></svg></button>
       </div>
       <div class="transport">
         <button class="ctl listen" id="listen-btn" type="button" aria-pressed="false" aria-label="Listen — read the book aloud" title="Listen — read aloud (V)"><svg><use href="#i-headphones"/></svg></button>
         <button class="ctl" id="restart-btn" type="button" aria-label="Start from the beginning" title="Start from the beginning"><svg><use href="#i-restart"/></svg></button>
-        <button class="ctl" id="skip-back" type="button" aria-label="Back 10 words" title="Back 10 words (←)"><svg><use href="#i-back"/></svg></button>
+        <button class="ctl" id="skip-back" type="button" aria-label="Back a sentence" title="Back a sentence (Shift ←)"><svg><use href="#i-back"/></svg></button>
         <button class="play" id="play-btn" type="button" aria-label="Play" title="Play / pause (Space)"><svg id="play-icon"><use href="#i-play"/></svg></button>
-        <button class="ctl" id="skip-fwd" type="button" aria-label="Forward 10 words" title="Forward 10 words (→)"><svg><use href="#i-fwd"/></svg></button>
+        <button class="ctl" id="skip-fwd" type="button" aria-label="Forward a sentence" title="Forward a sentence (Shift →)"><svg><use href="#i-fwd"/></svg></button>
       </div>
       <div class="status num"><b id="status-main"></b><span id="status-sub"></span></div>
     </div>
@@ -2025,7 +2246,19 @@
       <button class="voice-chip" id="voice-chip" type="button" aria-label="Choose a voice" title="Choose a voice"><svg><use href="#i-headphones"/></svg><span id="voice-chip-name">Voice</span></button>
       <div class="presets num" id="presets" role="group" aria-label="Words per minute presets"></div>
     </div>
+    <div class="tools" id="tools">
+      <button class="tool" id="display-btn" type="button" title="Display (A)"><svg><use href="#i-aa"/></svg><span>Display</span></button>
+      <button class="tool" id="mark-btn" type="button" title="Bookmarks (B adds one)"><svg id="mark-icon"><use href="#i-mark"/></svg><span>Bookmarks</span></button>
+      <button class="tool" id="timer-btn" type="button" title="Sleep timer (T)"><svg><use href="#i-timer"/></svg><span id="timer-lbl">Timer</span></button>
+    </div>
   </footer>
+  <div class="focus-bar" aria-hidden="true"><i id="focus-fill"></i></div>
+  <div class="bsheet hidden" id="bsheet" role="dialog" aria-modal="true" aria-labelledby="bs-title">
+    <div class="bs-box">
+      <div class="bs-head"><h4 id="bs-title"></h4><button class="icon-btn" id="bs-close" type="button" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+      <div class="bs-body" id="bs-body"></div>
+    </div>
+  </div>
 </section>
 
 <script>/**
@@ -2085,6 +2318,7 @@
      release, in plain words, newest first. Trim the tail past a dozen — nobody
      reads further back than that. */
   var WHATS_NEW = [
+    ['v40', 'Made for your phone. Press play and the controls fade away, leaving just the word; tap to pause. A new Display button sets the word size, the typeface, one to three words at a time and how long to pause at punctuation. Drag the progress bar to move through the book, with chapters marked on it; the arrow buttons now go back or forward a whole sentence. Add bookmarks, set a sleep timer, and on a phone the library has a round Add button, a shelf three books across and a choice of order.'],
     ['v39', 'Dark mode. Read Fast now follows your device: at night the sky turns dark over deep water, with the same amber and gold letter. The new button beside Add book, and in the reader, switches between your device setting, light and dark, and remembers your choice.'],
     ['v38', 'Read Fast keeps its own colours inside the new look: the play button, Add book and the pace you pick are amber again, generated covers have their big first letter back, and every book tints the sky with its own colour while you read it. Nothing else changed.'],
     ['v37', 'A new look. Read Fast is now light and calm, like open water: each word sits on a waterline between sky and sea, with a sun-gold letter to rest your eye on, set in a bookish serif. Book covers, the library and the player along the bottom have all been redrawn. Your books, your place in them and every control work exactly as before.'],
@@ -3260,7 +3494,9 @@
   function fmtBytes(n) {
     if (n < 1024) return n + ' B';
     if (n < 1024 * 1024) return Math.round(n / 1024) + ' KB';
-    return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    var g = n / (1024 * 1024 * 1024);
+    return (g >= 10 ? Math.round(g) : g.toFixed(1).replace(/\.0$/, '')) + ' GB';
   }
   function buildBackup() {
     return store.allBooks().then(function (books) {
@@ -3675,6 +3911,8 @@
       '<div class="actions"><button class="btn primary" type="button" id="hero-read"><svg><use href="#i-play"/></svg><span></span></button>' +
       '<button class="btn ghost" type="button" id="hero-restart"><svg><use href="#i-restart"/></svg>Start over</button></div>';
     body.querySelector('h2').textContent = featured.title;
+    var chName = heroChapter(featured);
+    if (chName) { var hc = document.createElement('div'); hc.className = 'hero-ch'; hc.textContent = chName; body.querySelector('h2').after(hc); }
     var meta = body.querySelectorAll('.meta > *:not(.dot)');
     meta[0].textContent = featured.format;
     meta[1].textContent = pagesLabel(featured);
@@ -3694,7 +3932,7 @@
   function renderGrid(books) {
     el.grid.innerHTML = '';
     var q = (el.search.value || '').trim().toLowerCase();
-    var shown = q ? books.filter(function (b) { return b.title.toLowerCase().indexOf(q) >= 0; }) : books;
+    var shown = sortBooks(q ? books.filter(function (b) { return b.title.toLowerCase().indexOf(q) >= 0; }) : books);
     el.noMatch.classList.toggle('hidden', !(q && !shown.length));
     shown.forEach(function (b) {
       var finished = b.pos >= b.wordCount;
@@ -3755,6 +3993,7 @@
       renderStats().then(function (sum) { if (sum) renderHeroEstimate(sum); });
       renderHero(books);
       renderGrid(books);
+      $('sort-wrap').classList.toggle('hidden', books.length < 2);
       el.shelfCount.textContent = books.length ? books.length + (books.length === 1 ? ' book' : ' books') : '';
       var anyVirtual = books.some(function (b) { return !b.realPages; });
       var base = 'Books live in this browser only — nothing is uploaded anywhere, so back up if you rely on them.' +
@@ -3828,8 +4067,9 @@
     if (n > 13) d *= 1.2;
     var core = w.replace(/["'”’)\]]+$/, '');
     var last = core.charAt(core.length - 1);
-    if (/[.!?…]/.test(last)) d *= 2;
-    else if (/[,;:—–]/.test(last)) d *= 1.5;
+    var pm = PUNCT[disp.punct] || PUNCT.normal;   /* v40: chosen in Display */
+    if (/[.!?…]/.test(last)) d *= pm[0];
+    else if (/[,;:—–]/.test(last)) d *= pm[1];
     return d;
   }
 
@@ -3851,13 +4091,18 @@
       el.library.classList.add('hidden');
       el.reader.classList.remove('hidden');
       renderPresets();
+      measureWord();
       showWord();
       updateHUD();
+      renderTrackMarks();
       warmVoice();
       el.play.focus();
     });
   }
   function closeBook() {
+    if (BS.open) closeSheet();
+    TM.kind = null; updateTimerLabel();
+    el.reader.classList.remove('focus');
     if (L.speaking) listenPause();
     dropPrepared();
     pause();
@@ -3904,16 +4149,22 @@
       el.word.style.removeProperty('--scale');
       return;
     }
-    var o = orpIndex(w);
+    /* v40: one to three words at a time, never across the end of a sentence */
+    var n = chunkLen(R.idx);
+    if (n > 1) w = R.words.slice(R.idx, R.idx + n).join(' ');
+    var o = n > 1 ? Math.max(1, Math.round(w.length * 0.36)) : orpIndex(w);
+    if (w.charAt(o) === ' ') o = Math.max(0, o - 1);
     el.wl.textContent = w.slice(0, o);
     el.wm.textContent = w.charAt(o);
     el.wr.textContent = w.slice(o + 1);
-    var scale = w.length > 12 ? Math.max(0.42, 12 / w.length) : 1;
+    var scale = wordScale(o, w.length);
     if (scale < 1) el.word.style.setProperty('--scale', scale.toFixed(2)); else el.word.style.removeProperty('--scale');
   }
   function showContext() {
     if (R.playing || L.speaking || !R.words.length) { el.context.textContent = ''; return; }
-    var a = Math.max(0, R.idx - 10), b = Math.min(R.words.length, R.idx + 11);
+    if (!disp.ctx) { el.context.textContent = ''; return; }
+    var a = Math.max(sentenceStart(R.idx), R.idx - 24), b = Math.min(nextSentence(R.idx), R.idx + 25, R.words.length);
+    if (b <= R.idx) b = Math.min(R.words.length, R.idx + 1);
     el.context.innerHTML = '';
     for (var i = a; i < b; i++) {
       if (i === R.idx) {
@@ -4236,13 +4487,14 @@
 
   function advance(now) {
     if (R.idx >= R.words.length) { finish(); return; }
-    var w = R.words[R.idx];
+    var n = chunkLen(R.idx), was = R.idx;
     showWord();
-    if (R.idx % 20 === 0) updateHUD(); else miniHighlight();
-    var d = delayFor(w);
-    R.run.words++; R.run.ms += d;
-    R.idx++;
-    if (R.idx % 50 === 0) saveProgress(false);
+    var d = 0;
+    for (var k = 0; k < n; k++) d += delayFor(R.words[R.idx + k]);
+    R.run.words += n; R.run.ms += d;
+    R.idx += n; R.lastN = n;
+    if (Math.floor(R.idx / 20) !== Math.floor(was / 20)) updateHUD(); else miniHighlight();
+    if (Math.floor(R.idx / 50) !== Math.floor(was / 50)) saveProgress(false);
     R.due += d;
     // A long stall — GC, a slow device, the OS napping — must not fire a burst
     // of words the reader cannot possibly follow. Past a few words' worth,
@@ -4291,8 +4543,9 @@
     R.pausedAt = (window.performance && performance.now) ? performance.now() : Date.now();
     R.rampStart = 0;
     letScreenSleep();
-    R.idx = Math.max(0, R.idx - 1);
+    R.idx = Math.max(0, R.idx - (R.lastN || 1));
     R.rewindArmed = true;
+    el.reader.classList.remove('focus');   /* v40: the controls come back the moment you pause */
     el.playIcon.innerHTML = '<use href="#i-play"/>';
     el.play.setAttribute('aria-label', 'Play');
     showWord();
@@ -6140,6 +6393,7 @@
   }
   function running() { return L.on ? L.speaking : R.playing; }
   function setPlayIcon(on) {
+    if (!on) el.reader.classList.remove('focus');
     el.playIcon.innerHTML = on ? '<use href="#i-pause"/>' : '<use href="#i-play"/>';
     el.play.setAttribute('aria-label', on ? 'Pause' : 'Play');
   }
@@ -6770,8 +7024,8 @@
 
   el.backBtn.addEventListener('click', closeBook);
   el.play.addEventListener('click', toggle);
-  el.skipBack.addEventListener('click', function () { seek(R.idx - SKIP); });
-  el.skipFwd.addEventListener('click', function () { seek(R.idx + SKIP); });
+  el.skipBack.addEventListener('click', function () { seek(prevSentence(R.idx)); });
+  el.skipFwd.addEventListener('click', function () { seek(nextSentence(R.idx)); });
   el.restart.addEventListener('click', function () { seek(0); });
   el.wpmDown.addEventListener('click', function () { nudgeSpeed(-1); });
   el.wpmUp.addEventListener('click', function () { nudgeSpeed(1); });
@@ -6786,6 +7040,7 @@
   el.voiceUpgradeGo.addEventListener('click', function () { downloadVoice('full', N.state === 'ready').catch(function () {}); });
   el.voice.addEventListener('click', function (e) { if (e.target === el.voice) closeVoicePanel(); });
   el.track.addEventListener('click', function (e) {
+    if (R.trackDragged) { R.trackDragged = false; return; }
     var r = el.track.getBoundingClientRect();
     seek(Math.floor((e.clientX - r.left) / r.width * R.words.length));
   });
@@ -6866,6 +7121,7 @@
     }
     if (e.key === '?' && !/^(INPUT|TEXTAREA)$/.test((e.target.tagName || ''))) { e.preventDefault(); openHelp(); return; }
     if (confirmResolve) { if (e.key === 'Escape') { e.preventDefault(); settleConfirm(confirmCancelValue); } return; }
+    if (BS.open) { if (e.key === 'Escape') { e.preventDefault(); closeSheet(); } return; }
     if (el.reader.classList.contains('hidden')) {
       if (e.key === '/' && document.activeElement !== el.search) { e.preventDefault(); el.search.focus(); }
       return;
@@ -6883,8 +7139,11 @@
     if (e.target === el.jumpInput) { if (e.key === 'Escape') { el.jump.classList.add('hidden'); el.play.focus(); } return; }
     switch (e.key) {
       case ' ': case 'k': e.preventDefault(); toggle(); break;
-      case 'ArrowLeft': case 'j': e.preventDefault(); seek(R.idx - SKIP); break;
-      case 'ArrowRight': case 'l': e.preventDefault(); seek(R.idx + SKIP); break;
+      case 'ArrowLeft': case 'j': e.preventDefault(); seek(e.shiftKey ? prevSentence(R.idx) : R.idx - SKIP); break;
+      case 'ArrowRight': case 'l': e.preventDefault(); seek(e.shiftKey ? nextSentence(R.idx) : R.idx + SKIP); break;
+      case 'b': case 'B': e.preventDefault(); addMark(); break;
+      case 'a': case 'A': e.preventDefault(); openSheet('display'); break;
+      case 't': case 'T': e.preventDefault(); openSheet('timer'); break;
       case 'ArrowUp': e.preventDefault(); nudgeSpeed(1); break;
       case 'ArrowDown': e.preventDefault(); nudgeSpeed(-1); break;
       case 'v': case 'V': e.preventDefault(); setListenMode(!L.on); break;
@@ -6899,6 +7158,353 @@
   el.updateBtn.addEventListener('click', applyUpdate);
   el.wnClose.addEventListener('click', closeWhatsNew);
   el.whatsnew.addEventListener('click', function (e) { if (e.target === el.whatsnew) closeWhatsNew(); });
+
+
+  /* ================= MADE FOR THE PHONE (v40) =================
+     Display settings, word groups, sentence jumps, focus mode, a draggable
+     progress bar, a bottom sheet for display / pace / timer / bookmarks, the
+     sleep timer, bookmarks, and the library's phone layout. */
+  var PUNCT = { light: [1.4, 1.2], normal: [2, 1.5], long: [2.8, 2] };
+  var SIZES = { s: 0.82, m: 1, l: 1.2, xl: 1.42 };
+  var FACES = { serif: 0.56, sans: 0.55, wide: 0.64 };       // average letter width, in em
+  var DISP_DEF = { size: 'm', face: 'serif', chunk: 1, punct: 'normal', focal: true, ctx: true, focus: true };
+  var disp = (function () {
+    var d = {}, k;
+    for (k in DISP_DEF) d[k] = DISP_DEF[k];
+    try { var s = JSON.parse(lsGet('readfast:display') || '{}'); for (k in s) if (k in DISP_DEF) d[k] = s[k]; } catch (e) {}
+    return d;
+  })();
+  function saveDisp() { lsSet('readfast:display', JSON.stringify(disp)); }
+  function applyDisplay() {
+    el.reader.style.setProperty('--wsize', SIZES[disp.size] || 1);
+    el.reader.classList.remove('face-serif', 'face-sans', 'face-wide');
+    el.reader.classList.add('face-' + (FACES[disp.face] ? disp.face : 'serif'));
+    el.reader.classList.toggle('nofocal', !disp.focal);
+    el.reader.classList.toggle('noctx', !disp.ctx);
+  }
+  applyDisplay();
+
+  /* how many words to show at once, starting at i: never past a sentence end, never too long */
+  function chunkLen(i) {
+    var want = (L.on ? 1 : disp.chunk) || 1, k = 1, len = (R.words[i] || '').length;
+    while (k < want && i + k < R.words.length) {
+      if (/[.!?…:;]["'”’)\]]*$/.test(R.words[i + k - 1])) break;
+      var nl = R.words[i + k].length;
+      if (len + 1 + nl > 22) break;
+      len += 1 + nl; k++;
+    }
+    return k;
+  }
+  /* the word is centred on its focal letter, so the longer side decides whether it fits */
+  var WF = { avail: 0, px: 0 };
+  function measureWord() {
+    var ret = el.word.parentNode;
+    WF.avail = ret ? ret.clientWidth : 0;
+    var prev = el.word.style.getPropertyValue('--scale');
+    el.word.style.removeProperty('--scale');
+    WF.px = parseFloat(getComputedStyle(el.word).fontSize) || 0;
+    if (prev) el.word.style.setProperty('--scale', prev);
+  }
+  function wordScale(o, len) {
+    if (!WF.avail || !WF.px) return len > 12 ? Math.max(0.42, 12 / len) : 1;
+    var side = Math.max(o, len - o - 1) + 0.5;
+    var need = (2 * side + 1) * (FACES[disp.face] || 0.56) * WF.px;
+    return need > WF.avail * 0.96 ? Math.max(0.36, WF.avail * 0.96 / need) : 1;
+  }
+  window.addEventListener('resize', function () { if (R.book) { measureWord(); showWord(); } });
+
+  /* sentences: where the one you are in starts, the one before, the next */
+  var SENT_END = /[.!?…]["'”’)\]]*$/;
+  function sentenceStart(i) {
+    for (var j = Math.min(i, R.words.length) - 1, n = 0; j >= 0 && n < 400; j--, n++) if (SENT_END.test(R.words[j])) return j + 1;
+    return j < 0 ? 0 : Math.max(0, i - 30);
+  }
+  function prevSentence(i) {
+    var s = sentenceStart(i);
+    if (i - s < 3 && s > 0) s = sentenceStart(s - 1);
+    return s;
+  }
+  function nextSentence(i) {
+    for (var j = i, n = 0; j < R.words.length && n < 400; j++, n++) if (SENT_END.test(R.words[j])) return Math.min(R.words.length, j + 1);
+    return Math.min(R.words.length, i + 30);
+  }
+
+  /* a short message over the reader (toasts live in the library) */
+  var noteTimer = null;
+  function note(text) {
+    el.cue.textContent = text;
+    el.cue.classList.add('on');
+    clearTimeout(cueTimer); clearTimeout(noteTimer);
+    noteTimer = setTimeout(function () { el.cue.classList.remove('on'); }, 2400);
+  }
+
+  /* ---------- focus mode ---------- */
+  var FOCUS = { since: 0, peek: 0 };
+  var playerEl = document.querySelector('#reader .player'), topEl = document.querySelector('#reader .reader-top');
+  function focusTick() {
+    if (!R.book) return;
+    var now = Date.now();
+    var want = disp.focus && running() && !PV.open && !BS.open && now > FOCUS.peek;
+    if (want) { if (!FOCUS.since) FOCUS.since = now; } else FOCUS.since = 0;
+    var on = want && now - FOCUS.since > 1400;
+    if (el.reader.classList.contains('focus') !== on) el.reader.classList.toggle('focus', on);
+    if (on) $('focus-fill').style.width = (R.words.length ? 100 * R.idx / R.words.length : 0).toFixed(2) + '%';
+  }
+  /* while the controls are hidden, a tap where they were pauses instead of pressing an invisible button */
+  function focusCatch(e) {
+    if (!el.reader.classList.contains('focus')) return;
+    if (!running()) { el.reader.classList.remove('focus'); return; }
+    e.preventDefault(); e.stopPropagation();
+    toggle();
+  }
+  [playerEl, topEl].forEach(function (n) { if (n) n.addEventListener('click', focusCatch, true); });
+  el.reader.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) FOCUS.peek = Date.now() + 2500;
+  });
+
+  /* ---------- the progress bar: drag it, with chapters and bookmarks marked ---------- */
+  var TDRAG = null;
+  function trackIdx(e) {
+    var r = el.track.getBoundingClientRect();
+    var f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    return Math.min(Math.max(0, R.words.length - 1), Math.floor(f * R.words.length));
+  }
+  function trackShow(i) {
+    var pct = R.words.length ? 100 * i / R.words.length : 0;
+    el.trackFill.style.width = pct.toFixed(2) + '%';
+    el.trackKnob.style.left = pct.toFixed(2) + '%';
+    var bub = $('track-bubble'), c = chapterIndexAt(i), ch = R.book.chapters || [];
+    bub.textContent = 'p. ' + fmtNum(pageOf(R.book.pageStarts, i)) + (c >= 0 && ch[c] ? ' · ' + ch[c].title : '');
+    bub.style.left = Math.max(12, Math.min(88, pct)).toFixed(1) + '%';
+    bub.classList.add('on');
+  }
+  el.track.addEventListener('pointerdown', function (e) {
+    if (!R.book || !R.words.length || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    TDRAG = { id: e.pointerId, moved: false, x: e.clientX };
+    try { el.track.setPointerCapture(e.pointerId); } catch (x) {}
+    el.track.classList.add('drag');
+    trackShow(trackIdx(e));
+  });
+  el.track.addEventListener('pointermove', function (e) {
+    if (!TDRAG || e.pointerId !== TDRAG.id) return;
+    if (Math.abs(e.clientX - TDRAG.x) > 3) TDRAG.moved = true;
+    trackShow(trackIdx(e));
+  });
+  function trackEnd(e, commit) {
+    if (!TDRAG || e.pointerId !== TDRAG.id) return;
+    var moved = TDRAG.moved; TDRAG = null;
+    el.track.classList.remove('drag');
+    $('track-bubble').classList.remove('on');
+    if (commit && moved) { R.trackDragged = true; seek(trackIdx(e)); setTimeout(function () { R.trackDragged = false; }, 400); }
+    else updateHUD();
+  }
+  el.track.addEventListener('pointerup', function (e) { trackEnd(e, true); });
+  el.track.addEventListener('pointercancel', function (e) { trackEnd(e, false); });
+  function renderTrackMarks() {
+    var box = $('track-marks'); if (!box || !R.book) return;
+    var n = R.words.length || 1, html = '';
+    var ch = R.book.chapters || [];
+    if (ch.length > 1 && ch.length <= 80) ch.forEach(function (c) { if (c.start > 0) html += '<i style="left:' + (100 * c.start / n).toFixed(2) + '%"></i>'; });
+    marksOf().forEach(function (m) { html += '<b style="left:' + (100 * m.i / n).toFixed(2) + '%"></b>'; });
+    box.innerHTML = html;
+    var mi = $('mark-icon'); if (mi) mi.innerHTML = '<use href="#i-mark' + (markNear(R.idx) >= 0 ? '-on' : '') + '"/>';
+  }
+
+  /* ---------- bookmarks ---------- */
+  function marksOf() { return (R.book && R.book.marks) || []; }
+  function markNear(i) { var m = marksOf(); for (var k = 0; k < m.length; k++) if (Math.abs(m[k].i - i) <= 3) return k; return -1; }
+  function addMark() {
+    if (!R.book || !R.words.length) return;
+    var i = Math.min(R.idx, R.words.length - 1);
+    if (markNear(i) >= 0) { note('Already bookmarked'); return; }
+    var m = R.book.marks || (R.book.marks = []);
+    m.push({ i: i, at: Date.now() });
+    m.sort(function (a, b) { return a.i - b.i; });
+    saveProgress(true);
+    renderTrackMarks();
+    note('Bookmarked page ' + fmtNum(pageOf(R.book.pageStarts, i)));
+    if (BS.open && BS.kind === 'marks') renderSheet();
+  }
+  function removeMark(k) {
+    var m = marksOf(); if (!m[k]) return;
+    m.splice(k, 1);
+    saveProgress(true);
+    renderTrackMarks();
+    if (BS.open) renderSheet();
+  }
+  function snippet(i) { return R.words.slice(i, i + 9).join(' ') + (i + 9 < R.words.length ? '…' : ''); }
+
+  /* ---------- sleep timer ---------- */
+  var TM = { kind: null, left: 0, last: 0, chap: -1 };
+  function setTimer(k) {
+    if (k === 'off') TM.kind = null;
+    else if (k === 'chapter') { TM.kind = 'chapter'; TM.chap = chapterIndexAt(Math.min(R.idx, R.words.length - 1)); }
+    else { TM.kind = 'min'; TM.left = k * 60000; }
+    TM.last = Date.now();
+    updateTimerLabel();
+  }
+  function fmtLeft(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function updateTimerLabel() {
+    var b = $('timer-btn'), l = $('timer-lbl'); if (!b || !l) return;
+    b.classList.toggle('on', !!TM.kind);
+    l.textContent = !TM.kind ? 'Timer' : TM.kind === 'chapter' ? 'End of chapter' : fmtLeft(TM.left);
+  }
+  function timerTick() {
+    if (!TM.kind || !R.book) return;
+    var now = Date.now(), dt = now - TM.last; TM.last = now;
+    if (!running()) return;                       // the timer only counts while you read
+    if (TM.kind === 'min') {
+      TM.left -= dt;
+      if (TM.left <= 0) return timerDone(-1);
+    } else {
+      var c = chapterIndexAt(Math.min(R.idx, R.words.length - 1));
+      if (c > TM.chap) return timerDone(c);
+    }
+    updateTimerLabel();
+    if (BS.open && BS.kind === 'timer') { var s = $('bs-timer-left'); if (s) s.textContent = timerStatus(); }
+  }
+  function timerDone(chap) {
+    TM.kind = null;
+    if (running()) toggle();
+    if (chap >= 0 && !L.on && R.book.chapters && R.book.chapters[chap]) seek(R.book.chapters[chap].start);
+    updateTimerLabel();
+    note(chap >= 0 ? 'End of the chapter. Paused.' : 'Timer finished. Paused.');
+    if (BS.open && BS.kind === 'timer') renderSheet();
+  }
+  function timerStatus() {
+    if (!TM.kind) return 'Off';
+    if (TM.kind === 'chapter') return 'Stops at the end of this chapter';
+    return fmtLeft(TM.left) + ' of reading left';
+  }
+  setInterval(function () { focusTick(); timerTick(); }, 250);
+
+  /* ---------- the bottom sheet: display, pace, timer, bookmarks ---------- */
+  var BS = { open: false, kind: '' };
+  function openSheet(kind) {
+    if (!R.book || PV.open) return;
+    BS.open = true; BS.kind = kind;
+    el.reader.classList.remove('focus');
+    renderSheet();
+    $('bsheet').classList.remove('hidden');
+    trapFocus($('bsheet'), $('bs-close'));
+  }
+  function closeSheet() {
+    if (!BS.open) return;
+    BS.open = false;
+    $('bsheet').classList.add('hidden');
+    releaseFocus($('bsheet'));
+  }
+  function seg(key, opts, cur) {
+    return '<div class="bs-seg" role="radiogroup">' + opts.map(function (o) {
+      return '<button type="button" role="radio" data-k="' + key + '" data-v="' + o[0] + '" aria-checked="' + (String(cur) === String(o[0])) + '"' + (o[2] ? ' style="' + o[2] + '"' : '') + '>' + o[1] + '</button>';
+    }).join('') + '</div>';
+  }
+  function sw(key, label) {
+    return '<button type="button" class="bs-switch" role="switch" data-k="' + key + '" aria-checked="' + !!disp[key] + '"><span>' + label + '</span><i></i></button>';
+  }
+  function renderSheet() {
+    var body = $('bs-body'), title = $('bs-title'), h = '';
+    if (BS.kind === 'display') {
+      title.textContent = 'Display';
+      h += '<div class="bs-row"><div class="bs-lbl">Word size</div>' + seg('size', [['s', 'S'], ['m', 'M'], ['l', 'L'], ['xl', 'XL']], disp.size) + '</div>';
+      h += '<div class="bs-row"><div class="bs-lbl">Typeface</div>' + seg('face', [['serif', 'Serif', 'font-family:Fraunces,Georgia,serif'], ['sans', 'Sans', 'font-family:var(--font-display)'], ['wide', 'Wide', 'letter-spacing:.06em']], disp.face) + '</div>';
+      h += '<div class="bs-row"><div class="bs-lbl">Words at a time</div>' + seg('chunk', [[1, '1'], [2, '2'], [3, '3']], disp.chunk) + (L.on ? '<p class="bs-note">While listening, one word shows at a time.</p>' : '') + '</div>';
+      h += '<div class="bs-row"><div class="bs-lbl">Pause at punctuation</div>' + seg('punct', [['light', 'Light'], ['normal', 'Normal'], ['long', 'Long']], disp.punct) + '</div>';
+      h += sw('focal', 'Gold focus letter') + sw('ctx', 'Show the sentence when paused') + sw('focus', 'Hide the controls while reading');
+    } else if (BS.kind === 'pace') {
+      title.textContent = L.on ? 'Voice speed' : 'Pace';
+      if (L.on) {
+        h += '<div class="bs-big num" id="bs-pace-val">' + fmtSpeed(voicePrefs.speed) + '</div>';
+        h += '<div class="bs-chips num">' + VOICE_SPEEDS.map(function (s) { return '<button type="button" data-speed="' + s + '" aria-pressed="' + (s === voicePrefs.speed) + '">' + fmtSpeed(s) + '</button>'; }).join('') + '</div>';
+      } else {
+        h += '<div class="bs-big num"><b id="bs-pace-val">' + settings.wpm + '</b><small>words per minute</small></div>';
+        h += '<input type="range" id="bs-range" min="50" max="1000" step="25" value="' + Math.min(1000, settings.wpm) + '" aria-label="Words per minute">';
+        h += '<div class="bs-chips num">' + PRESETS.map(function (p) { return '<button type="button" data-wpm="' + p + '" aria-pressed="' + (p === settings.wpm) + '">' + p + '</button>'; }).join('') + '</div>';
+        h += '<p class="bs-note">Most people read 200 to 300 wpm on paper. Start near there and step up 25 at a time.</p>';
+      }
+    } else if (BS.kind === 'timer') {
+      title.textContent = 'Sleep timer';
+      h += '<p class="bs-status" id="bs-timer-left">' + timerStatus() + '</p>';
+      var cur = !TM.kind ? 'off' : TM.kind === 'chapter' ? 'chapter' : '';
+      h += '<div class="bs-chips">' + [['off', 'Off'], [5, '5 min'], [10, '10 min'], [15, '15 min'], [20, '20 min'], [30, '30 min'], ['chapter', 'End of chapter']].map(function (o) {
+        return '<button type="button" data-timer="' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) + '"' + (o[0] === 'chapter' && !(R.book.chapters && R.book.chapters.length) ? ' disabled' : '') + '>' + o[1] + '</button>';
+      }).join('') + '</div>';
+      h += '<p class="bs-note">Reading pauses when the time is up. Time only counts while the book is playing.</p>';
+    } else if (BS.kind === 'marks') {
+      title.textContent = 'Bookmarks';
+      var here = Math.min(R.idx, R.words.length - 1), hereMark = markNear(here);
+      h += '<button type="button" class="btn primary bs-wide" id="bs-addmark"' + (hereMark >= 0 ? ' disabled' : '') + '><svg><use href="#i-mark"/></svg><span>' + (hereMark >= 0 ? 'This spot is bookmarked' : 'Bookmark this spot · page ' + fmtNum(pageOf(R.book.pageStarts, here))) + '</span></button>';
+      var m = marksOf(), ch = R.book.chapters || [];
+      if (!m.length) h += '<p class="bs-note">No bookmarks yet. Press the button above, or B on a keyboard, to save where you are.</p>';
+      else h += '<ul class="bs-marks">' + m.map(function (mk, k) {
+        var c = chapterIndexAt(mk.i);
+        return '<li><button type="button" class="bs-go" data-go="' + mk.i + '"><b class="num">Page ' + fmtNum(pageOf(R.book.pageStarts, mk.i)) + (c >= 0 && ch[c] ? ' · ' + esc(ch[c].title) : '') + '</b><span>' + esc(snippet(mk.i)) + '</span></button>' +
+          '<button type="button" class="icon-btn bs-del" data-del="' + k + '" aria-label="Remove this bookmark"><svg><use href="#i-x"/></svg></button></li>';
+      }).join('') + '</ul>';
+      h += '<button type="button" class="linky bs-start" data-go="0">Back to the start of the book</button>';
+    }
+    body.innerHTML = h;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  $('bs-close').addEventListener('click', closeSheet);
+  $('bsheet').addEventListener('click', function (e) {
+    if (e.target === $('bsheet')) { closeSheet(); return; }
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k && b.getAttribute('role') === 'radio') {
+      var v = b.dataset.v; disp[b.dataset.k] = b.dataset.k === 'chunk' ? parseInt(v, 10) : v;
+      saveDisp(); applyDisplay(); measureWord(); showWord(); showContext(); renderSheet(); return;
+    }
+    if (b.dataset.k && b.getAttribute('role') === 'switch') {
+      disp[b.dataset.k] = !disp[b.dataset.k];
+      saveDisp(); applyDisplay(); showContext(); renderSheet(); return;
+    }
+    if (b.dataset.wpm) { setWpm(parseInt(b.dataset.wpm, 10)); renderSheet(); return; }
+    if (b.dataset.speed) { setListenSpeed(parseFloat(b.dataset.speed)); renderSheet(); return; }
+    if (b.dataset.timer) { var tv = b.dataset.timer; setTimer(tv === 'off' || tv === 'chapter' ? tv : parseInt(tv, 10)); renderSheet(); return; }
+    if (b.id === 'bs-addmark') { addMark(); return; }
+    if (b.dataset.del != null) { removeMark(parseInt(b.dataset.del, 10)); return; }
+    if (b.dataset.go != null) { closeSheet(); seek(parseInt(b.dataset.go, 10)); renderTrackMarks(); return; }
+  });
+  $('bsheet').addEventListener('input', function (e) {
+    if (e.target.id !== 'bs-range') return;
+    setWpm(parseInt(e.target.value, 10));
+    $('bs-pace-val').textContent = settings.wpm;
+    Array.prototype.forEach.call($('bs-body').querySelectorAll('[data-wpm]'), function (c) { c.setAttribute('aria-pressed', String(parseInt(c.dataset.wpm, 10) === settings.wpm)); });
+  });
+  $('display-btn').addEventListener('click', function () { openSheet('display'); });
+  $('mark-btn').addEventListener('click', function () { openSheet('marks'); });
+  $('timer-btn').addEventListener('click', function () { openSheet('timer'); });
+  $('pace-open').addEventListener('click', function () { openSheet('pace'); });
+  /* the bookmark icon fills in when you are on a bookmarked spot */
+  setInterval(function () { if (R.book && !R.playing) { var mi = $('mark-icon'); if (mi) { var on = markNear(R.idx) >= 0; if (mi.dataset.on !== String(on)) { mi.dataset.on = String(on); mi.innerHTML = '<use href="#i-mark' + (on ? '-on' : '') + '"/>'; } } } }, 600);
+
+  /* ---------- library on a phone ---------- */
+  function sortBooks(list) {
+    var how = lsGet('readfast:sort') || 'recent', out = list.slice();
+    if (how === 'title') out.sort(function (a, b) { return a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true }); });
+    else if (how === 'progress') out.sort(function (a, b) { return (b.pos / (b.wordCount || 1)) - (a.pos / (a.wordCount || 1)); });
+    else if (how === 'added') out.sort(function (a, b) { return (b.added || 0) - (a.added || 0); });
+    return out;
+  }
+  function heroChapter(b) {
+    var ch = b.chapters; if (!ch || !ch.length || !(b.pos > 0) || b.pos >= b.wordCount) return '';
+    var lo = 0, hi = ch.length - 1, ans = -1;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; if (ch[mid].start <= b.pos) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+    return ans >= 0 ? ch[ans].title : '';
+  }
+  (function () {
+    var sel = $('sort'); sel.value = lsGet('readfast:sort') || 'recent';
+    sel.addEventListener('change', function () { lsSet('readfast:sort', sel.value); renderGrid(allBooks); });
+    $('add-fab').addEventListener('click', function () { el.fileInput.click(); });
+    $('warn-backup').addEventListener('click', backupLibrary);
+    var tg = $('search-toggle'), bar = document.querySelector('#library .topbar');
+    tg.addEventListener('click', function () {
+      var on = !bar.classList.contains('searching');
+      bar.classList.toggle('searching', on);
+      tg.setAttribute('aria-expanded', String(on));
+      if (on) el.search.focus(); else { el.search.value = ''; renderGrid(allBooks); }
+    });
+  })();
 
   initServiceWorker();
   initInstall();
