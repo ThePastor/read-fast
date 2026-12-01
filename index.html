@@ -64,7 +64,7 @@
 </style>
 </head>
 <body>
-<script>window.BUILD={v:'v42',date:'1 December 2026'};</script>
+<script>window.BUILD={v:'v43',date:'1 December 2026'};</script>
 <script>/* v39: apply a saved theme before anything paints */(function(){try{var t=localStorage.getItem('readfast:theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 
 
@@ -1947,6 +1947,61 @@
   @media (max-height: 500px) {
     .word { font-size: calc(clamp(2rem, 6vw, 3.4rem) * var(--wsize, 1) * var(--scale, 1)); transform: translateY(-0.85em); }
   }
+
+  /* ================= THE MIDDLE OF THE SCREEN (v43) =================
+     The stage fills the whole screen behind the top bar and the player, so the word's
+     centre is the screen's centre on every device. The waterline sits at --wl. */
+  #reader { --wl: 66%; --wpx: 48px; --player-h: 200px; --top-h: 64px; }
+  #reader .stage { grid-row: 1 / -1; grid-column: 1; z-index: 0; padding-top: 24px; padding-bottom: 24px; }
+  #reader .reader-top { grid-row: 1; grid-column: 1; z-index: 2; background: transparent; }
+  #reader .player { grid-row: 3; grid-column: 1; z-index: 2; }
+  #reader .stage {
+    background:
+      radial-gradient(60% 45% at 50% 0%, hsl(var(--tint-h) 70% 84% / 0.6), transparent 70%),
+      linear-gradient(180deg, #F4FBFC 0%, #EAF7F8 var(--wl), #CFEEF1 var(--wl), #B4E4E9 100%);
+  }
+  #reader .stage::before { top: calc(var(--wl) - 9px); }
+  /* the word: no lift, centred on the screen; the gold tick hangs just under it */
+  #reader .word, #reader .word.done { transform: none; position: relative; }
+  #reader .tick { display: none; }
+  #reader .word::after {
+    content: ""; position: absolute; left: 50%; top: calc(100% + 0.16em);
+    width: 2px; height: 0.26em; margin-left: -1px; border-radius: 1px;
+    background: var(--focal); box-shadow: 0 0 10px rgba(225, 162, 60, 0.55);
+  }
+  #reader.align-center .word { display: block; text-align: center; }
+  #reader.align-center .word::after, #reader .word.done::after, #reader.nofocal .word::after { display: none; }
+  /* the sentence sits above the word while paused, clear of the top bar */
+  #reader .context {
+    top: auto; bottom: calc(50% + var(--wpx) * 0.75 + 22px);
+    max-height: calc(50% - var(--wpx) * 0.75 - 30px - var(--top-h));
+    overflow: hidden; color: var(--muted);
+    -webkit-mask-image: linear-gradient(0deg, #000 75%, transparent); mask-image: linear-gradient(0deg, #000 75%, transparent);
+  }
+  #reader .stage-hint { top: calc(var(--top-h) + 6px); }
+  #reader.hinted .stage-hint { display: none !important; }
+  #reader .gesture-cue { bottom: calc(var(--player-h) + 14px + var(--sab)); }
+  #reader.focus .gesture-cue { bottom: calc(52px + var(--sab)); }
+  #reader .minipage { bottom: calc(var(--player-h) + 16px + var(--sab)); }
+  @media (max-width: 600px) {
+    #reader .context { display: block; bottom: calc(50% + var(--wpx) * 0.75 + 20px); font-size: 15px; }
+    #reader.noctx .context { display: none; }
+  }
+  @media (max-height: 500px) { #reader .context { display: none !important; } }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) #reader .stage {
+      background:
+        radial-gradient(60% 45% at 50% 0%, hsl(var(--tint-h) 60% 45% / 0.30), transparent 70%),
+        radial-gradient(40% 30% at 78% 18%, rgba(244, 238, 226, 0.06), transparent 70%),
+        linear-gradient(180deg, #061B24 0%, #0A2733 var(--wl), #0B3A47 var(--wl), #072833 100%);
+    }
+  }
+  :root[data-theme="dark"] #reader .stage {
+    background:
+      radial-gradient(60% 45% at 50% 0%, hsl(var(--tint-h) 60% 45% / 0.30), transparent 70%),
+      radial-gradient(40% 30% at 78% 18%, rgba(244, 238, 226, 0.06), transparent 70%),
+      linear-gradient(180deg, #061B24 0%, #0A2733 var(--wl), #0B3A47 var(--wl), #072833 100%);
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
@@ -2332,6 +2387,7 @@
      release, in plain words, newest first. Trim the tail past a dozen — nobody
      reads further back than that. */
   var WHATS_NEW = [
+    ['v43', 'The word now sits in the exact middle of your screen on every phone, tablet and computer, with the sea lower down, two thirds of the way. The whole word is centred; to keep the gold letter fixed in one place instead, choose Display, then Word position. When you pause, the sentence shows above the word.'],
     ['v42', 'With your phone held sideways, the word is back to a size that fits between the top bar and the wave.'],
     ['v41', 'The word now sits higher above the wave, with clear water between them, so nothing crowds it while you read. In dark mode, the sea also runs all the way down the screen while the controls are hidden.'],
     ['v40', 'Made for your phone. Press play and the controls fade away, leaving just the word; tap to pause. A new Display button sets the word size, the typeface, one to three words at a time and how long to pause at punctuation. Drag the progress bar to move through the book, with chapters marked on it; the arrow buttons now go back or forward a whole sentence. Add bookmarks, set a sleep timer, and on a phone the library has a round Add button, a shelf three books across and a choice of order.'],
@@ -4179,7 +4235,7 @@
   function showContext() {
     if (R.playing || L.speaking || !R.words.length) { el.context.textContent = ''; return; }
     if (!disp.ctx) { el.context.textContent = ''; return; }
-    var a = Math.max(sentenceStart(R.idx), R.idx - 24), b = Math.min(nextSentence(R.idx), R.idx + 25, R.words.length);
+    var a = Math.max(sentenceStart(R.idx), R.idx - 14), b = Math.min(nextSentence(R.idx), R.idx + 15, R.words.length);
     if (b <= R.idx) b = Math.min(R.words.length, R.idx + 1);
     el.context.innerHTML = '';
     for (var i = a; i < b; i++) {
@@ -7183,7 +7239,7 @@
   var PUNCT = { light: [1.4, 1.2], normal: [2, 1.5], long: [2.8, 2] };
   var SIZES = { s: 0.82, m: 1, l: 1.2, xl: 1.42 };
   var FACES = { serif: 0.56, sans: 0.55, wide: 0.64 };       // average letter width, in em
-  var DISP_DEF = { size: 'm', face: 'serif', chunk: 1, punct: 'normal', focal: true, ctx: true, focus: true };
+  var DISP_DEF = { size: 'm', face: 'serif', chunk: 1, punct: 'normal', focal: true, ctx: true, focus: true, align: 'center' };
   var disp = (function () {
     var d = {}, k;
     for (k in DISP_DEF) d[k] = DISP_DEF[k];
@@ -7197,6 +7253,7 @@
     el.reader.classList.add('face-' + (FACES[disp.face] ? disp.face : 'serif'));
     el.reader.classList.toggle('nofocal', !disp.focal);
     el.reader.classList.toggle('noctx', !disp.ctx);
+    el.reader.classList.toggle('align-center', disp.align !== 'focus');   /* v43 */
   }
   applyDisplay();
 
@@ -7219,12 +7276,14 @@
     var prev = el.word.style.getPropertyValue('--scale');
     el.word.style.removeProperty('--scale');
     WF.px = parseFloat(getComputedStyle(el.word).fontSize) || 0;
+    if (WF.px) el.reader.style.setProperty('--wpx', WF.px.toFixed(1) + 'px');
     if (prev) el.word.style.setProperty('--scale', prev);
   }
   function wordScale(o, len) {
     if (!WF.avail || !WF.px) return len > 12 ? Math.max(0.42, 12 / len) : 1;
     var side = Math.max(o, len - o - 1) + 0.5;
-    var need = (2 * side + 1) * (FACES[disp.face] || 0.56) * WF.px;
+    var units = disp.align === 'focus' ? 2 * side + 1 : len + 0.6;
+    var need = units * (FACES[disp.face] || 0.56) * WF.px;
     return need > WF.avail * 0.96 ? Math.max(0.36, WF.avail * 0.96 / need) : 1;
   }
   window.addEventListener('resize', function () { if (R.book) { measureWord(); showWord(); } });
@@ -7423,6 +7482,7 @@
     if (BS.kind === 'display') {
       title.textContent = 'Display';
       h += '<div class="bs-row"><div class="bs-lbl">Word size</div>' + seg('size', [['s', 'S'], ['m', 'M'], ['l', 'L'], ['xl', 'XL']], disp.size) + '</div>';
+      h += '<div class="bs-row"><div class="bs-lbl">Word position</div>' + seg('align', [['center', 'Centred'], ['focus', 'Gold letter fixed']], disp.align) + '</div>';
       h += '<div class="bs-row"><div class="bs-lbl">Typeface</div>' + seg('face', [['serif', 'Serif', 'font-family:Fraunces,Georgia,serif'], ['sans', 'Sans', 'font-family:var(--font-display)'], ['wide', 'Wide', 'letter-spacing:.06em']], disp.face) + '</div>';
       h += '<div class="bs-row"><div class="bs-lbl">Words at a time</div>' + seg('chunk', [[1, '1'], [2, '2'], [3, '3']], disp.chunk) + (L.on ? '<p class="bs-note">While listening, one word shows at a time.</p>' : '') + '</div>';
       h += '<div class="bs-row"><div class="bs-lbl">Pause at punctuation</div>' + seg('punct', [['light', 'Light'], ['normal', 'Normal'], ['long', 'Long']], disp.punct) + '</div>';
@@ -7520,6 +7580,23 @@
       tg.setAttribute('aria-expanded', String(on));
       if (on) el.search.focus(); else { el.search.value = ''; renderGrid(allBooks); }
     });
+  })();
+
+  /* ================= THE MIDDLE OF THE SCREEN (v43) =================
+     The bars' heights, for placing the sentence, the cue and the page thumbnail
+     clear of them; and the touch hint only until the first play. */
+  (function () {
+    var top = document.querySelector('#reader .reader-top');
+    function sizes() {
+      if (playerEl) el.reader.style.setProperty('--player-h', playerEl.offsetHeight + 'px');
+      if (top) el.reader.style.setProperty('--top-h', top.offsetHeight + 'px');
+    }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(sizes); if (playerEl) ro.observe(playerEl); if (top) ro.observe(top); }
+    window.addEventListener('resize', sizes);
+    sizes();
+    if (lsGet('readfast:hinted')) el.reader.classList.add('hinted');
+    el.play.addEventListener('click', function () { lsSet('readfast:hinted', '1'); el.reader.classList.add('hinted'); });
+    el.stage.addEventListener('touchend', function () { if (running()) { lsSet('readfast:hinted', '1'); el.reader.classList.add('hinted'); } }, { passive: true });
   })();
 
   initServiceWorker();
