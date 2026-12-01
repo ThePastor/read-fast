@@ -53,7 +53,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" crossorigin="anonymous">
 <style>
   :root { color-scheme: light dark; }
   html, body { margin: 0; padding: 0; background: #F7FBFB; color: #0B2F3F; }
@@ -64,7 +64,7 @@
 </style>
 </head>
 <body>
-<script>window.BUILD={v:'v43',date:'1 December 2026'};</script>
+<script>window.BUILD={v:'v44',date:'1 December 2026'};</script>
 <script>/* v39: apply a saved theme before anything paints */(function(){try{var t=localStorage.getItem('readfast:theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 
 
@@ -2002,6 +2002,96 @@
       radial-gradient(40% 30% at 78% 18%, rgba(244, 238, 226, 0.06), transparent 70%),
       linear-gradient(180deg, #061B24 0%, #0A2733 var(--wl), #0B3A47 var(--wl), #072833 100%);
   }
+
+  /* ================= PAPERBACK (v44) =================
+     Read Fast's own look: cream paper, black ink, a book serif and the vermilion letter.
+     The Altamar strip along the top edge is the one part shared with the other apps. */
+  :root {
+    --bg: #FBF7EF; --bg-2: #F5EFE3; --surface: #FFFDF8; --surface-2: #F3ECDF; --surface-3: #E9E1D2;
+    --line: rgba(26, 23, 20, 0.12); --line-strong: rgba(26, 23, 20, 0.24);
+    --ink: #1A1714; --muted: #5C554B; --dim: #7D766A;
+    --accent: #D7261E; --accent-hover: #B81F18; --accent-ink: #FFFFFF; --focal: #D7261E;
+    --glass: rgba(251, 247, 239, 0.88);
+    --shadow: 0 12px 30px -14px rgba(60, 40, 20, 0.25); --shadow-lg: 0 28px 60px -22px rgba(60, 40, 20, 0.35);
+    --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+    --font-ui: "DM Sans", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    --sea: #1A1714; --turq-text: #B81F18;
+  }
+  body::before {
+    content: ""; position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 2147483000; pointer-events: none;
+    background: linear-gradient(90deg, #12A9B8, #5CD3DB 45%, #E1A23C 55%, #7E8C5C);
+  }
+  html, body { background: var(--bg); }
+  .eyebrow { color: var(--accent); letter-spacing: 0.16em; }
+  .brand { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+  .brand .mark { border-radius: 4px; }
+  .hero h2, .hero.empty h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+  .hero, .hero.empty {
+    background:
+      radial-gradient(70% 120% at 0% 0%, hsl(var(--tint-h) 55% 86% / 0.45), transparent 62%),
+      linear-gradient(180deg, #FFFDF8 0%, #FBF6EC calc(100% - var(--band)), #1A1714 calc(100% - var(--band)), #1A1714 100%);
+    box-shadow: 0 18px 40px -28px rgba(60, 40, 20, 0.45);
+    border-color: #E7DFD0;
+  }
+  .hero::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 7 q14 -7 28 0 t28 0' fill='none' stroke='%23FBF7EF' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x; opacity: 0.45; }
+  .cover { box-shadow: 0 12px 24px -12px rgba(60, 40, 20, 0.45); border-radius: 3px 6px 6px 3px; }
+  .cover.gen { --sky: #F3ECDF; --sea-c: #D7261E; --sea-l: #EF6A5F; }
+  .cover.gen.p1 { --sky: #EDE4D3; --sea-c: #1A1714; --sea-l: #4A433B; }
+  .cover.gen.p2 { --sky: #E6E8D8; --sea-c: #2F4A3A; --sea-l: #5E7A67; }
+  .cover.gen.p3 { --sky: #F4E6C6; --sea-c: #C8962E; --sea-l: #E2B95E; }
+  .cover.gen .big { color: rgba(26, 23, 20, 0.10); font-family: var(--font-display); }
+  .bar, .vbar, .scrub .track .rail { background: #E9E1D2; }
+  .tag, .help-table kbd, .stage-hint kbd { background: rgba(26, 23, 20, 0.06); }
+  .speed, .presets button { background: #F3ECDF; }
+  .presets button:hover, .ctl:hover { background: #E9E1D2; }
+  .card:hover, .card:focus-within { background: #FFFDF8; box-shadow: 0 14px 30px -22px rgba(60, 40, 20, 0.45); }
+  .card.add { background: rgba(255, 253, 248, 0.6); }
+  .card.add:hover { background: #FFFDF8; }
+  .confirm-box, .confirm-actions, .update-pop, .toast, .jump, .vopt { background: #FFFDF8; }
+  .confirm, #reader .pagepop { background: rgba(26, 23, 20, 0.38); }
+  .page-chip { background: rgba(255, 253, 248, 0.85); }
+  .page-chip:hover { background: #FFFDF8; }
+  .gesture-cue { background: rgba(255, 253, 248, 0.94); }
+  .voice-chip { background: color-mix(in srgb, var(--accent) 10%, transparent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .voice-chip:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .engine[aria-checked="true"], .vopt[aria-checked="true"], .chapters button.cur { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .tag-best { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-hover); }
+  .play, .card .play-fab { box-shadow: 0 12px 26px -8px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent); }
+  :focus-visible, button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline-color: #B81F18; }
+  .search input:focus { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .credit { background: #1A1714; color: #B9B0A2; }
+  .credit-legal { color: #9C9384; }
+  .credit-legal a:hover, .jx-logo { color: #FBF7EF; }
+  #reader { background: #FBF7EF; }
+  #reader .stage {
+    background:
+      radial-gradient(60% 45% at 50% 0%, hsl(var(--tint-h) 50% 88% / 0.45), transparent 70%),
+      linear-gradient(180deg, #FFFDF8 0%, #FBF6EC var(--wl), #F1E8D8 var(--wl), #E8DCC6 100%);
+  }
+  .stage::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18'%3E%3Cpath d='M0 9 q20 -8 40 0 t40 0' fill='none' stroke='%23CDBFA6' stroke-width='3'/%3E%3C/svg%3E") repeat-x; opacity: 0.7; }
+  .word { font-family: "Newsreader", Georgia, "Times New Roman", serif; font-weight: 500; color: var(--ink); }
+  #reader .word::after { box-shadow: none; }
+  .context mark { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .player { background: rgba(255, 253, 248, 0.96); box-shadow: 0 -12px 30px -18px rgba(60, 40, 20, 0.3); }
+  /* dark: the night sea stays; the accent and the letter turn coral */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --accent: #FF6B57; --accent-hover: #FF8A78; --accent-ink: #1A0906; --focal: #FF8A73; --turq-text: #FF9A88; }
+  }
+  :root[data-theme="dark"] { --accent: #FF6B57; --accent-hover: #FF8A78; --accent-ink: #1A0906; --focal: #FF8A73; --turq-text: #FF9A88; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .hero::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 7 q14 -7 28 0 t28 0' fill='none' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x; opacity: 0.35; }
+    :root:not([data-theme="light"]) .stage::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18'%3E%3Cpath d='M0 9 q20 -8 40 0 t40 0' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E") repeat-x; opacity: 0.4; }
+    :root:not([data-theme="light"]) .play, :root:not([data-theme="light"]) .card .play-fab { box-shadow: 0 12px 28px -8px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent); }
+    :root:not([data-theme="light"]) .cover.gen .big { color: rgba(244, 238, 226, 0.12); }
+    :root:not([data-theme="light"]) .credit { background: #041319; color: #A7BCC1; }
+    :root:not([data-theme="light"]) .cover { box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.65); }
+  }
+  :root[data-theme="dark"] .hero::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14'%3E%3Cpath d='M0 7 q14 -7 28 0 t28 0' fill='none' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x; opacity: 0.35; }
+  :root[data-theme="dark"] .stage::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18'%3E%3Cpath d='M0 9 q20 -8 40 0 t40 0' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E") repeat-x; opacity: 0.4; }
+  :root[data-theme="dark"] .play, :root[data-theme="dark"] .card .play-fab { box-shadow: 0 12px 28px -8px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent); }
+  :root[data-theme="dark"] .cover.gen .big { color: rgba(244, 238, 226, 0.12); }
+  :root[data-theme="dark"] .credit { background: #041319; color: #A7BCC1; }
+  :root[data-theme="dark"] .cover { box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.65); }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
@@ -2387,6 +2477,7 @@
      release, in plain words, newest first. Trim the tail past a dozen — nobody
      reads further back than that. */
   var WHATS_NEW = [
+    ['v44', 'A look of its own: Paperback. Cream paper, black ink, a book typeface and the red focal letter from the very first Read Fast. New books get paperback covers. In dark mode, the accent and the letter turn coral.'],
     ['v43', 'The word now sits in the exact middle of your screen on every phone, tablet and computer, with the sea lower down, two thirds of the way. The whole word is centred; to keep the gold letter fixed in one place instead, choose Display, then Word position. When you pause, the sentence shows above the word.'],
     ['v42', 'With your phone held sideways, the word is back to a size that fits between the top bar and the wave.'],
     ['v41', 'The word now sits higher above the wave, with clear water between them, so nothing crowds it while you read. In dark mode, the sea also runs all the way down the screen while the controls are hidden.'],
