@@ -48,7 +48,7 @@
 <meta name="twitter:description" content="Read Fast — a private, in-browser speed reader. Add a book, read one word at a time.">
 <meta name="twitter:image" content="https://thepastor.github.io/read-fast/social-card.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312A9B8'/%3E%3Cpath d='M18 5L8 19h7l-1 9 10-14h-7z' fill='%2304262E'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2F3F'/%3E%3Cpath d='M18 5L8 19h7l-1 9 10-14h-7z' fill='%23F5B331'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
@@ -61,7 +61,7 @@
 </style>
 </head>
 <body>
-<script>window.BUILD={v:'v37',date:'30 November 2026'};</script>
+<script>window.BUILD={v:'v38',date:'30 November 2026'};</script>
 
 
 <style>
@@ -76,9 +76,9 @@
     --ink: #0B2F3F;
     --muted: #4F6870;
     --dim: #6E858C;
-    --accent: #12A9B8;
-    --accent-hover: #22B9C7;
-    --accent-ink: #04262E;
+    --accent: #F5B331;
+    --accent-hover: #FFC451;
+    --accent-ink: #1A1204;
     --focal: #D08A17;   /* v37: the sun-gold focal letter (was the v1 red) */
     --danger: #C8402E;
     --glass: rgba(255, 255, 255, 0.84);
@@ -1567,6 +1567,38 @@
     .word { transform: translateY(-0.55em); }
   }
 
+  /* ================= READ FAST SIGNATURE (v38) =================
+     The shared Altamar sky and sea stay; these are the parts that make it
+     Read Fast and nothing else: its amber, its big cover letters, and each
+     book's own colour washing into the sky. */
+  :focus-visible { outline-color: #0B7A86; }
+  button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline-color: #0B7A86; }
+  .play { box-shadow: 0 12px 26px -8px hsl(40 90% 48% / 0.6), 0 0 0 6px rgba(245, 179, 49, 0.16); }
+  .card .play-fab { box-shadow: 0 10px 20px -8px hsl(40 90% 45% / 0.6); }
+  .search input:focus { border-color: rgba(11, 122, 134, 0.45); }
+
+  /* each book tints the sky: same --tint-h/--tint-s the app already sets per book */
+  .hero {
+    background:
+      radial-gradient(70% 120% at 0% 0%, hsl(var(--tint-h) 70% 82% / 0.65), transparent 62%),
+      linear-gradient(180deg, #F2FAFB 0%, #E6F6F7 calc(100% - var(--band)), #BFE9EC calc(100% - var(--band)), #A3DFE5 100%);
+  }
+  .stage {
+    background:
+      radial-gradient(60% 45% at 50% 0%, hsl(var(--tint-h) 70% 84% / 0.6), transparent 70%),
+      linear-gradient(180deg, #F4FBFC 0%, #EAF7F8 50%, #CFEEF1 50%, #B4E4E9 100%);
+  }
+
+  /* the big first letter, back on generated covers (behind the wave) */
+  .cover.gen .big {
+    display: block;
+    right: -4%; top: -6%;
+    font-size: 8em;
+    color: rgba(11, 47, 63, 0.10);
+  }
+  .cover.gen .wv { z-index: 0; }
+  .cover.gen .t, .cover.gen .f, .cover .strip { z-index: 1; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
@@ -1923,6 +1955,7 @@
      release, in plain words, newest first. Trim the tail past a dozen — nobody
      reads further back than that. */
   var WHATS_NEW = [
+    ['v38', 'Read Fast keeps its own colours inside the new look: the play button, Add book and the pace you pick are amber again, generated covers have their big first letter back, and every book tints the sky with its own colour while you read it. Nothing else changed.'],
     ['v37', 'A new look. Read Fast is now light and calm, like open water: each word sits on a waterline between sky and sea, with a sun-gold letter to rest your eye on, set in a bookish serif. Book covers, the library and the player along the bottom have all been redrawn. Your books, your place in them and every control work exactly as before.'],
     ['v36', 'A new maker\u2019s name: Altamar Digital Studio. JohnsonX Labs is now Altamar Digital Studio, a registered business in Kamloops, BC, so the name at the foot of the page, the rights page and the contact address (altamardigitalstudio@gmail.com) have changed. Nothing else changed.'],
     ['v35', 'A natural voice that works on iPhone and iPad. Phones and tablets now get a voice made for them \u2014 Supertonic \u2014 that starts in seconds and makes speech several times faster than it speaks, even on one processor core, so it reads without stopping. The old phone voice could not keep up on iPhone, which is why it sat on \u201cStarting\u201d; it is removed to free its space, and the new one is a one-time download. Ten voices to choose from, and it works offline. Computers keep the voice they have.'],
