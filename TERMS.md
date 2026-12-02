@@ -1,6 +1,6 @@
 # Read Fast — Terms of Use
 
-**Effective 18 November 2026 · applies to https://thepastor.github.io/read-fast/**
+**Effective 18 November 2026 · applies to https://altamar.studio/read-fast/**
 
 © 2026 Altamar Digital Studio. All rights reserved. Read Fast is proprietary software — see [LICENSE](./LICENSE).
 
@@ -32,8 +32,8 @@ Four destinations always, and three more only if you choose to download the natu
 
 | # | What | Where it goes | What is sent | After the first visit |
 |---|---|---|---|---|
-| 1 | The page itself | `thepastor.github.io` (GitHub Pages) | Your IP address, browser User-Agent, referring page, timestamp — the standard information any web server receives | Served from the offline cache; revalidated in the background |
-| 2 | App assets — manifest, service worker, the five icon files | `thepastor.github.io` (same server as #1) | Same as #1 | Served from the offline cache |
+| 1 | The page itself | `altamar.studio` (GitHub Pages) | Your IP address, browser User-Agent, referring page, timestamp — the standard information any web server receives | Served from the offline cache; revalidated in the background |
+| 2 | App assets — manifest, service worker, the five icon files | `altamar.studio` (same server as #1) | Same as #1 | Served from the offline cache |
 | 3 | Font stylesheet | `fonts.googleapis.com` (Google) | Your IP address, User-Agent, and the referring page | Served from the offline cache; no further request |
 | 4 | Font files — Outfit and Manrope (`.woff2`) | `fonts.gstatic.com` (Google) | Same as #3 | Served from the offline cache; no further request |
 
