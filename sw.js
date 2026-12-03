@@ -9,7 +9,7 @@
  * previous cache in activate(). The page is told when a new worker is waiting
  * and offers a Reload, rather than swapping the app out underneath the reader.
  */
-var VERSION = 'v47';
+var VERSION = 'v48';
 var CACHE = 'read-fast-' + VERSION;
 var DOC = new URL('./', self.location).href;
 var SHELL = [
@@ -90,26 +90,74 @@ self.addEventListener('fetch', function (e) {
 
   if (url.origin !== self.location.origin) return;
 
-  // Same origin: answer from cache at once, refresh in the background.
-  // Navigations are keyed on the bare directory URL so that ?cb= cache-busters
-  // (used when verifying a release) don't pile up as separate entries.
-  var nav = req.mode === 'navigate';
+  // The page itself: network first (v48), the way Syllabus Desk's netFirst works.
+  // Whatever the network answers is what the reader gets, a redirect included,
+  // so a new release or a move to a new address reaches everyone on their next
+  // visit. (Until v47 the saved copy answered first; when Read Fast moved to
+  // altamar.studio, returning readers kept getting the old copy at the old
+  // address, because the redirect never counted as a fresh page.)
+  if (req.mode === 'navigate') { e.respondWith(netFirstPage(req, url)); return; }
+
+  // Everything else on this origin (icons, manifest): answer from cache at
+  // once, refresh in the background.
   e.respondWith(caches.open(CACHE).then(function (cache) {
-    var key = nav ? DOC : req;
-    return cache.match(key).then(function (hit) {
+    return cache.match(req).then(function (hit) {
       var net = fetch(req).then(function (res) {
-        if (res && res.ok) cache.put(key, res.clone());
+        if (res && res.ok) cache.put(req, res.clone());
         return res;
       }).catch(function () { return null; });
-      if (hit) return nav ? isolated(hit) : hit;
+      if (hit) return hit;
       return net.then(function (res) {
-        if (res) return nav ? isolated(res) : res;
-        return new Response('Read Fast is offline and this page was never cached.',
+        return res || new Response('Read Fast is offline and this file was never cached.',
           { status: 503, headers: { 'Content-Type': 'text/plain' } });
       });
     });
   }));
 });
+
+// The saved copy answers only when the network cannot: offline, or no answer
+// within NAV_TIMEOUT (a late answer still refreshes the copy). One more case
+// falls back to it: a 404 or 5xx, which on GitHub Pages means the host is in
+// the middle of a publish, not that Read Fast has gone. Only a good,
+// same-origin, unredirected copy of the app page is ever saved, and it is
+// keyed on the bare directory URL so that ?cb= cache-busters don't pile up.
+var NAV_TIMEOUT = 3000;
+function keepable(res) { return !!res && res.ok && res.type === 'basic' && !res.redirected; }
+function isRedirect(res) { return !!res && (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400)); }
+function isAppPage(u) {
+  var dir = new URL(DOC).pathname;
+  return u.pathname === dir || u.pathname === dir + 'index.html';
+}
+function netFirstPage(req, url) {
+  var key = isAppPage(url) ? DOC : req;
+  return caches.open(CACHE).then(function (cache) {
+    return new Promise(function (resolve) {
+      var settled = false;
+      function save(res) { if (keepable(res)) cache.put(key, res.clone()).catch(function () {}); }
+      function fromCache(answer) {   // answer: a 404/5xx from the network, or null when there was none
+        cache.match(key).then(function (hit) {
+          return hit || (!answer && key !== DOC ? cache.match(DOC) : null);
+        }).then(function (hit) {
+          if (hit) return resolve(isolated(hit));
+          if (answer) return resolve(isolated(answer));
+          resolve(new Response('Read Fast is offline and this page was never cached.',
+            { status: 503, headers: { 'Content-Type': 'text/plain' } }));
+        });
+      }
+      var timer = setTimeout(function () {
+        if (settled) return; settled = true; fromCache(null);
+      }, NAV_TIMEOUT);
+      fetch(req).then(function (res) {
+        if (settled) { save(res); return; }
+        settled = true; clearTimeout(timer);
+        if (res.ok || isRedirect(res)) { save(res); resolve(isolated(res)); }
+        else fromCache(res);
+      }).catch(function () {
+        if (settled) return; settled = true; clearTimeout(timer); fromCache(null);
+      });
+    });
+  });
+}
 
 // Cross-origin isolation (v30). With these two headers on the page, the
 // browser lets it share memory between threads, which is what the natural

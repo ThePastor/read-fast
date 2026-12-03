@@ -1,6 +1,6 @@
 # Read Fast — Terms of Use
 
-**Effective 18 November 2026 · applies to https://altamar.studio/read-fast/**
+**Effective 2 December 2026 · applies to https://altamar.studio/read-fast/**
 
 © 2026 Altamar Digital Studio. All rights reserved. Read Fast is proprietary software — see [LICENSE](./LICENSE).
 
